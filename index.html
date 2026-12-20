@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exquisite Designs | Interior Designers in Pune</title>
+<meta name="description" content="Exquisite Designs is a Pune interior design studio for homes and workspaces. Explore design concepts, try the room visualiser, discover your style and get an indicative interior cost.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/600.css">
+<style>
+:root{--ivory:#FBF8F4;--ivory2:#F3EEF2;--beige:#E7DEE6;--gold:#D9620E;--gold2:#F5A623;--char:#17132B;--char2:#241E40;--walnut:#5A1A6E;--ink:#1E1A33;--muted:#6F6A80;--orange:#E8650A;--amber:#F5A623;--magenta:#C0144A;--plum:#5A1A6E;--blue:#1E88D0;--navy:#2D4F8E;--grad:linear-gradient(100deg,#F5A623 0%,#E8650A 28%,#C0144A 58%,#5A1A6E 78%,#1E88D0 100%);
+--serif:"Cormorant Garamond",Georgia,serif;--sans:Manrope,system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+section{position:relative}
+.pad{padding:100px 0}
+.dark{background:radial-gradient(900px 500px at 90% 0%,rgba(192,20,74,.22),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(30,136,208,.18),transparent 60%),var(--char);color:var(--ivory)}
+.dark .muted{color:#B3ADC6}
+.muted{color:var(--muted)}
+h2.big{font-size:clamp(32px,3.8vw,56px)}
+/* cursor */
+#cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--grad);pointer-events:none;z-index:999;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),background .3s;mix-blend-mode:normal;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--char);font-weight:600}
+#cur.big{width:84px;height:84px;background:var(--grad);color:#fff;opacity:.92}
+@media (hover:none){#cur{display:none}}
+/* nav */
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 28px));z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 22px;border-radius:999px;background:rgba(247,242,234,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.5);transition:background .4s,box-shadow .4s}
+nav.solid{background:rgba(247,242,234,.88);box-shadow:0 10px 40px rgba(30,28,26,.08)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px}
+.logo svg{width:30px;height:30px}
+.nlinks{display:flex;gap:26px;font-size:14px}
+.nlinks a{position:relative}
+.nlinks a:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--grad);transition:width .4s var(--ease)}
+.nlinks a:hover:after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.02em;transition:background .35s,color .35s,transform .25s var(--ease)}
+.btn.gold{background:var(--char);color:var(--ivory)}
+.btn.gold{position:relative;overflow:hidden;z-index:0}.btn.gold:before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity .4s;z-index:-1}.btn.gold:hover:before{opacity:1}.btn.gold:hover{color:#fff}
+.btn.line{border:1px solid currentColor}
+.btn.line:hover{background:var(--ivory);color:var(--char)}
+.dark .btn.gold{background:var(--grad);color:#fff}
+#menuBtn{display:none;width:44px;height:44px;border-radius:50%;background:var(--char);color:var(--ivory)}
+@media (max-width:900px){.nlinks,.navcta{display:none}#menuBtn{display:block}}
+#menu{position:fixed;inset:0;background:var(--char);color:var(--ivory);z-index:60;display:grid;grid-template-columns:1fr 1fr;clip-path:circle(0% at 95% 5%);transition:clip-path .8s var(--ease)}
+#menu.open{clip-path:circle(150% at 95% 5%)}
+#menu ul{list-style:none;padding:120px 8vw;display:flex;flex-direction:column;gap:6px}
+#menu li a{font-family:var(--serif);font-size:clamp(28px,3.6vw,48px);display:block;transform:translateY(30px);opacity:0;transition:transform .7s var(--ease),opacity .7s,color .3s}
+#menu.open li a{transform:none;opacity:1}
+#menu li a:hover{color:var(--gold2);padding-left:14px}
+#menu .prev{display:flex;align-items:center;justify-content:center;padding:40px}
+#menu .close{position:absolute;top:28px;right:28px;width:48px;height:48px;border-radius:50%;border:1px solid #555;font-size:22px}
+@media (max-width:900px){#menu{grid-template-columns:1fr}#menu .prev{display:none}}
+/* hero */
+#hero{min-height:100vh;display:grid;grid-template-columns:.9fr 1.3fr;align-items:center;gap:40px;padding:120px 4vw 60px;overflow:hidden}
+@media (max-width:980px){#hero{grid-template-columns:1fr;padding-top:110px}}
+#hero h1{font-size:clamp(40px,5vw,76px)}
+.line-mask{display:block;overflow:hidden}
+.line-mask>span{display:block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.in .line-mask>span{transform:none}
+.hero-sub{max-width:470px;margin:28px 0 36px;font-size:17px;opacity:0;transform:translateY(20px);transition:all 1s var(--ease) .5s}
+.in .hero-sub,.in .hero-cta{opacity:1;transform:none}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;opacity:0;transform:translateY(20px);transition:all 1s var(--ease) .7s}
+.stage{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(60,40,20,.18);background:#EDE4D6}
+.stage svg{display:block;width:100%;height:auto}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+#heroStage{aspect-ratio:16/10;clip-path:inset(0 0 100% 0 round 26px);transition:clip-path 1.6s cubic-bezier(.77,0,.18,1)}
+#heroStage.show{clip-path:inset(0 0 0 0 round 26px)}
+#heroStage img{transform:scale(1.25);transition:transform 2.6s cubic-bezier(.22,1,.36,1)}
+#heroStage.show img{transform:scale(1.04);animation:kb 22s ease-in-out 2.6s infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.band{height:88vh;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.band img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;will-change:transform}
+.band:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,19,43,0) 40%,rgba(23,19,43,.78))}
+.band .wrap{position:relative;z-index:1;color:#fff;padding-bottom:70px;width:100%}
+.band h2{font-size:clamp(30px,3.6vw,54px);max-width:780px}
+.ba .ph{width:100%;aspect-ratio:1200/760;object-fit:cover;display:block}
+#skip{position:absolute;right:16px;bottom:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:rgba(30,28,26,.7);color:#fff;padding:8px 14px;border-radius:999px}
+.caption{position:absolute;left:18px;bottom:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--char);background:rgba(247,242,234,.85);padding:8px 14px;border-radius:999px}
+/* room svg layers */
+.L{transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.room[data-s="0"] .L2,.room[data-s="0"] .L3,.room[data-s="0"] .L4,.room[data-s="0"] .L5,
+.room[data-s="1"] .L2,.room[data-s="1"] .L3,.room[data-s="1"] .L4,.room[data-s="1"] .L5,
+.room[data-s="2"] .L3,.room[data-s="2"] .L4,.room[data-s="2"] .L5,
+.room[data-s="3"] .L4,.room[data-s="3"] .L5,.room[data-s="4"] .L5{opacity:0}
+.room[data-s="0"] .L3,.room[data-s="1"] .L3,.room[data-s="2"] .L3{transform:translateY(30px)}
+.room .draw{stroke-dasharray:1600;stroke-dashoffset:1600;transition:stroke-dashoffset 2.2s var(--ease)}
+.room[data-s="1"] .draw,.room[data-s="2"] .draw,.room[data-s="3"] .draw,.room[data-s="4"] .draw,.room[data-s="5"] .draw{stroke-dashoffset:0}
+.room[data-s="3"] .bp,.room[data-s="4"] .bp,.room[data-s="5"] .bp{opacity:0}
+.bp{transition:opacity .8s}
+.room .glow{transition:opacity 1s}
+.hs{cursor:pointer}
+.hs circle.p{fill:var(--orange);stroke:#fff;stroke-width:3}
+.hs circle.r{fill:none;stroke:#fff;stroke-width:2;transform-origin:center;transform-box:fill-box;animation:ping 2.2s infinite}
+@keyframes hexd{to{stroke-dashoffset:0}}#hex{animation:spin 40s linear infinite 3s}@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.split-words .w{display:inline-block;opacity:.12;transition:opacity .4s}
+/* intro */
+#intro .grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end}
+@media (max-width:900px){#intro .grid{grid-template-columns:1fr;gap:30px}}
+#intro p.lead{font-family:var(--serif);font-size:clamp(21px,2vw,28px);line-height:1.25}
+/* scroll story */
+#story{height:420vh;background:radial-gradient(900px 600px at 100% 50%,rgba(232,101,10,.16),transparent 60%),var(--char);color:var(--ivory)}
+#story .sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:50px;padding:0 4vw}
+@media (max-width:900px){#story .sticky{grid-template-columns:1fr;gap:20px;padding-top:90px;align-content:start}}
+.steps{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:30px}
+.steps li{display:flex;gap:16px;align-items:baseline;opacity:.3;transition:opacity .5s,transform .5s var(--ease)}
+.steps li.on{opacity:1;transform:translateX(10px)}
+.steps b{font-family:var(--serif);font-size:30px;color:var(--gold2);font-weight:400;min-width:44px}
+.bar{height:3px;background:#3a3361;margin-top:34px;position:relative;overflow:hidden;border-radius:2px}
+.bar i{position:absolute;inset:0;background:var(--grad);transform-origin:left;transform:scaleX(0)}
+@media (max-width:900px){.steps li{font-size:14px}.steps b{font-size:22px}#story .stage{max-height:42vh}}
+/* services */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:60px;perspective:1000px}
+.card{background:#fff;border-radius:22px;padding:34px 28px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transform-style:preserve-3d;transition:transform .2s,box-shadow .4s;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.card:hover{box-shadow:0 30px 60px rgba(60,40,20,.14)}
+.card .ic{width:58px;height:58px;border-radius:16px;background:var(--ivory2);display:flex;align-items:center;justify-content:center;transform:translateZ(40px)}
+.card h3{font-size:25px;margin:26px 0 10px;transform:translateZ(30px)}
+.card p{font-size:14px;color:var(--muted)}
+.card .n{font-size:12px;letter-spacing:.2em;color:var(--gold)}
+/* spaces marquee */
+.marq{overflow:hidden;white-space:nowrap;padding:40px 0;border-top:1px solid var(--beige);border-bottom:1px solid var(--beige)}
+.marq .t{display:inline-block;animation:mq 38s linear infinite;font-family:var(--serif);font-size:clamp(28px,3.6vw,50px)}
+.marq span{margin:0 34px}
+.marq i{font-style:normal;color:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* before after */
+.ba{position:relative;border-radius:26px;overflow:hidden;user-select:none;touch-action:pan-y;margin-top:50px;box-shadow:0 40px 90px rgba(60,40,20,.16)}
+.ba .after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-50%)}
+.ba .handle:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--char);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.ba .tag{position:absolute;top:18px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;background:rgba(30,28,26,.7);color:#fff;padding:7px 14px;border-radius:999px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.chip{padding:10px 18px;border-radius:999px;border:1px solid var(--beige);font-size:14px;transition:all .3s}
+.chip.on,.chip:hover{background:var(--char);color:var(--ivory);border-color:var(--char)}
+.dark .chip{border-color:#433a66}
+.dark .chip.on,.dark .chip:hover{background:var(--grad);color:#fff;border-color:transparent}
+/* visualiser */
+#studio .grid{display:grid;grid-template-columns:1.35fr .9fr;gap:40px;margin-top:50px;align-items:start}
+@media (max-width:980px){#studio .grid{grid-template-columns:1fr}}
+.panel{background:var(--char2);border-radius:22px;padding:26px}
+.panel h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin:18px 0 10px;font-weight:600}
+.panel h4:first-child{margin-top:0}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:38px;height:38px;border-radius:50%;border:2px solid transparent;outline:2px solid transparent;transition:transform .25s var(--ease),outline-color .25s}
+.sw button.on{outline-color:var(--gold2);transform:scale(1.12)}
+.sw button:hover{transform:scale(1.12)}
+.tod{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tod button{padding:10px 4px;border-radius:12px;border:1px solid #433a66;font-size:12px}
+.tod button.on{background:var(--grad);color:#fff;border-color:transparent}
+#hsCard{position:absolute;max-width:270px;background:rgba(247,242,234,.96);color:var(--ink);border-radius:18px;padding:18px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3);font-size:13px;opacity:0;transform:translateY(10px) scale(.97);pointer-events:none;transition:all .35s var(--ease);z-index:3}
+#hsCard.on{opacity:1;transform:none;pointer-events:auto}
+#hsCard h5{font-family:var(--serif);font-size:24px;font-weight:400;margin-bottom:6px}
+#hsCard dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:8px}
+/* styles carousel */
+.hscroll{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:50px 4vw 30px;scrollbar-width:none;cursor:grab}
+.hscroll::-webkit-scrollbar{display:none}
+.proj{flex:0 0 min(440px,82vw);scroll-snap-align:start;border-radius:24px;overflow:hidden;background:#fff;transition:transform .5s var(--ease)}
+.proj:hover{transform:translateY(-8px)}
+.proj .art{height:290px;position:relative;overflow:hidden}
+.proj .art svg,.proj .art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s var(--ease)}
+.proj:hover .art svg,.proj:hover .art img{transform:scale(1.07)}
+.proj .meta{padding:22px 24px 26px}
+.proj h3{font-size:26px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--ivory2);padding:5px 10px;border-radius:999px;color:var(--walnut);margin-bottom:10px}
+/* quiz */
+.quiz{background:#fff;border-radius:28px;padding:44px;margin-top:50px;min-height:430px;position:relative;overflow:hidden}
+@media (max-width:700px){.quiz{padding:26px}}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:28px}
+.qopt{border-radius:18px;overflow:hidden;border:2px solid transparent;text-align:left;background:var(--ivory);transition:transform .3s var(--ease),border-color .3s}
+.qopt:hover{transform:translateY(-6px);border-color:var(--gold)}
+.qopt .sw2{height:110px;display:flex}
+.qopt .sw2 i{flex:1}
+.qopt span{display:block;padding:12px 14px;font-weight:600;font-size:14px}
+.qprog{height:3px;background:var(--ivory2);border-radius:3px;margin-top:20px}
+.qprog i{display:block;height:100%;background:var(--grad);width:0;transition:width .6s var(--ease);border-radius:3px}
+.fade{animation:fade .7s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}}
+/* calculator */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;margin-top:50px}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+.calc .f{margin-bottom:22px}
+.calc label.t{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:10px;font-weight:600}
+.calc input[type=range]{width:100%;accent-color:var(--gold)}
+.calc .out{background:var(--ivory);color:var(--ink);border-radius:24px;padding:34px;position:sticky;top:100px}
+.calc .tot{font-family:var(--serif);font-size:clamp(32px,3.4vw,44px);line-height:1}
+.brk div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--beige);font-size:14px}
+.brk div b{font-weight:600}
+.small{font-size:12px}
+/* process */
+.tl{position:relative;margin-top:70px}
+.tl:before{content:"";position:absolute;left:28px;top:0;bottom:0;width:1px;background:var(--beige)}
+.tl .fill{position:absolute;left:27px;top:0;width:3px;background:linear-gradient(180deg,#F5A623,#E8650A,#C0144A,#5A1A6E,#1E88D0);height:0}
+.tli{display:grid;grid-template-columns:56px 1fr;gap:30px;padding:26px 0}
+.tli .dot{width:56px;height:56px;border-radius:50%;background:var(--ivory);border:1px solid var(--beige);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:22px;position:relative;z-index:1;transition:all .6s var(--ease)}
+.tli.on .dot{background:var(--grad);color:#fff;border-color:transparent}
+.tli h3{font-size:clamp(24px,2.4vw,32px)}
+/* why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:#3a3361;margin-top:60px;border-radius:22px;overflow:hidden}
+.why div{background:var(--char);padding:34px 30px}
+.why h3{font-size:23px;margin:14px 0 8px}
+/* faq */
+.faq{margin-top:50px;border-top:1px solid var(--beige)}
+.faq details{border-bottom:1px solid var(--beige);padding:24px 0}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-size:clamp(19px,1.8vw,24px);cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-family:var(--sans);font-size:26px;color:var(--gold);transition:transform .4s var(--ease)}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{margin-top:14px;max-width:760px;color:var(--muted)}
+/* contact */
+#contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px}
+@media (max-width:900px){#contact .grid{grid-template-columns:1fr}}
+form .fld{margin-bottom:18px}
+form input,form select,form textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #433a66;color:var(--ivory);font:inherit;padding:12px 2px;outline:none;transition:border-color .3s}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--gold)}
+form select option{color:#000}
+form ::placeholder{color:#8a8077}
+#look{background:#241E40;border-radius:14px;padding:12px 14px;font-size:13px;color:var(--gold2);margin-bottom:18px;display:none}
+footer{background:#0F0C1F;color:#B3ADC6;padding:60px 0 40px;font-size:14px}
+footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+@media (max-width:800px){footer .grid{grid-template-columns:1fr}}
+#wa{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;z-index:40;box-shadow:0 14px 30px rgba(37,211,102,.4);transition:transform .3s var(--ease)}
+#wa:hover{transform:scale(1.1)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);background:var(--char);color:var(--ivory);padding:14px 24px;border-radius:999px;font-size:14px;opacity:0;transition:all .5s var(--ease);z-index:90}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.proto{position:fixed;left:16px;bottom:22px;max-width:min(420px,calc(100% - 110px));background:rgba(23,19,43,.9);color:#fff;border-left:4px solid var(--orange);font-size:11px;line-height:1.4;padding:8px 14px;border-radius:14px;z-index:41}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.line-mask>span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="proto">Prototype for review. Design concepts are illustrations, not completed projects. Prices are indicative placeholders.</div>
+<div id="cur"></div>
+
+<nav id="nav">
+  <a href="#hero" class="logo" data-cur="Home">
+    <img src="data:image/jpeg;base64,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" alt="Exquisite Designs logo" style="height:36px;width:auto">
+    Exquisite Designs
+  </a>
+  <div class="nlinks">
+    <a href="#services">Services</a><a href="#studio">Experience Studio</a><a href="#concepts">Concepts</a><a href="#calc">Cost Calculator</a><a href="#process">Process</a>
+  </div>
+  <a href="#contact" class="btn gold navcta mag">Book a consultation</a>
+  <button id="menuBtn" aria-label="Open menu">☰</button>
+</nav>
+
+<div id="menu" aria-hidden="true">
+  <button class="close" aria-label="Close menu" onclick="menu(false)">×</button>
+  <ul>
+    <li><a href="#services" onclick="menu(false)" style="transition-delay:.15s">Services</a></li>
+    <li><a href="#transform" onclick="menu(false)" style="transition-delay:.2s">Transformations</a></li>
+    <li><a href="#studio" onclick="menu(false)" style="transition-delay:.25s">Experience Studio</a></li>
+    <li><a href="#concepts" onclick="menu(false)" style="transition-delay:.3s">Design Concepts</a></li>
+    <li><a href="#quiz" onclick="menu(false)" style="transition-delay:.35s">Style Quiz</a></li>
+    <li><a href="#calc" onclick="menu(false)" style="transition-delay:.4s">Cost Calculator</a></li>
+    <li><a href="#contact" onclick="menu(false)" style="transition-delay:.45s">Contact</a></li>
+  </ul>
+  <div class="prev"><div class="stage" style="width:100%;max-width:520px" id="menuRoom"></div></div>
+</div>
+
+<!-- 01 HERO -->
+<section id="hero">
+  <div id="heroText">
+    <div class="eyebrow" style="margin-bottom:22px">Interior design studio · Pune</div>
+    <h1><span class="line-mask"><span>Every space</span></span><span class="line-mask"><span style="transition-delay:.12s">has a <em>story.</em></span></span><span class="line-mask"><span style="transition-delay:.24s">Let's design yours.</span></span></h1>
+    <p class="hero-sub">Thoughtfully designed interiors that reflect your personality, complement your lifestyle and make every day feel extraordinary.</p>
+    <div class="hero-cta"><a href="#concepts" class="btn gold mag" data-cur="View">Explore our designs</a><a href="#contact" class="btn line mag">Book a consultation</a></div>
+  </div>
+  <div style="position:relative"><svg id="hex" viewBox="0 0 200 220" aria-hidden="true" style="position:absolute;width:118%;left:-9%;top:-30%;z-index:-1;opacity:.55"><defs><linearGradient id="hg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F5A623"/><stop offset=".3" stop-color="#E8650A"/><stop offset=".6" stop-color="#C0144A"/><stop offset=".8" stop-color="#5A1A6E"/><stop offset="1" stop-color="#1E88D0"/></linearGradient></defs><path d="M100 14 182 61v98l-82 47-82-47V61Z" fill="none" stroke="url(#hg)" stroke-width="30" stroke-linejoin="round" stroke-dasharray="620" stroke-dashoffset="620" style="animation:hexd 2.6s cubic-bezier(.22,1,.36,1) .2s forwards"/></svg><div class="stage photo" id="heroStage"><img src="img/living.webp" alt="Living room with a marble TV wall, walnut panels and a boucle sofa at golden hour" fetchpriority="high"><span class="caption">Design concept · The Ivory Residence</span></div></div>
+</section>
+
+<!-- 02 INTRO -->
+<section id="intro" class="pad">
+  <div class="wrap grid">
+    <div><div class="eyebrow rv">Designed around the way you live</div><h2 class="big rv" style="margin-top:18px">Your home should feel <em>unmistakably</em> yours.</h2></div>
+    <p class="lead split-words" id="introText">From the corner where you enjoy your morning coffee to the spaces where your family comes together, every detail deserves thoughtful consideration. We bring creativity, function and craftsmanship together, so your home becomes the place you love coming back to.</p>
+  </div>
+</section>
+
+<section class="band" id="band1"><img src="img/dining.webp" alt="Dining room with a walnut table, cane chairs and a carved, backlit pooja unit" loading="lazy" data-par><div class="wrap"><div class="eyebrow" style="color:var(--amber)">Design concept · Modern Maharaja</div><h2 style="margin-top:14px">Where everyday rituals and <em>modern living</em> share one room.</h2></div></section>
+<!-- SCROLL STORY -->
+<section id="story">
+  <div class="sticky">
+    <div>
+      <div class="eyebrow">How a room comes to life</div>
+      <h2 style="font-size:clamp(30px,3.2vw,48px);margin-top:16px">Scroll, and watch an empty room <em>become a home.</em></h2>
+      <ul class="steps" id="storySteps">
+        <li><b>01</b>An empty apartment</li><li><b>02</b>Architectural drawings</li><li><b>03</b>Flooring and wall finishes</li><li><b>04</b>Furniture and cabinetry</li><li><b>05</b>Lighting and decor</li><li><b>06</b>Welcome home</li>
+      </ul>
+      <div class="bar"><i id="storyBar"></i></div>
+    </div>
+    <div class="stage" id="storyStage"></div>
+  </div>
+</section>
+
+<!-- 03 SERVICES -->
+<section id="services" class="pad">
+  <div class="wrap">
+    <div class="eyebrow rv">Services</div>
+    <h2 class="big rv" style="margin-top:18px;max-width:900px">From a single room to an <em>entire home.</em></h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="t" id="marq"></div></div>
+
+<!-- 05 TRANSFORMATION -->
+<section id="transform" class="pad">
+  <div class="wrap">
+    <div class="eyebrow rv">Before and after</div>
+    <h2 class="big rv" style="margin-top:18px">See what your space <em>could become.</em></h2>
+    <div class="tabs rv" id="baTabs"></div>
+    <div class="ba rv" id="ba" data-cur="Drag">
+      <div id="baBefore"></div><div class="after" id="baAfter"></div>
+      <span class="tag" style="left:18px">Before</span><span class="tag" style="right:18px">After</span>
+      <div class="handle" id="baHandle"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE STUDIO -->
+<section id="studio" class="pad dark">
+  <div class="wrap">
+    <div class="eyebrow rv">Experience studio</div>
+    <h2 class="big rv" style="margin-top:18px">Make this room <em>yours.</em></h2>
+    <p class="muted rv" style="max-width:620px;margin-top:18px">Change the finishes, switch from morning light to night, and tap the gold points to see what each piece is made of.</p>
+    <div class="grid">
+      <div class="stage rv" id="studioStage" style="position:relative"><div id="hsCard"></div></div>
+      <div class="panel rv" id="panel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06/07 CONCEPTS -->
+<section id="concepts" class="pad" style="padding-bottom:60px">
+  <div class="wrap">
+    <div class="eyebrow rv">Design concepts</div>
+    <h2 class="big rv" style="margin-top:18px">Spaces we <em>imagine</em> for you.</h2>
+    <p class="muted rv" style="max-width:640px;margin-top:16px">Original concept homes that show how we think. Each is clearly a design concept, not a finished client project. Drag sideways to explore.</p>
+  </div>
+  <div class="hscroll" id="hscroll" data-cur="Drag"></div>
+</section>
+
+<!-- 08 QUIZ -->
+<section id="quiz" class="pad" style="background:var(--ivory2)">
+  <div class="wrap">
+    <div class="eyebrow rv">Discover your design personality</div>
+    <h2 class="big rv" style="margin-top:18px">What does your dream home <em>look like?</em></h2>
+    <div class="quiz rv" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- 09 CALCULATOR -->
+<section id="calc" class="pad dark">
+  <div class="wrap">
+    <div class="eyebrow rv">Interior cost calculator</div>
+    <h2 class="big rv" style="margin-top:18px">Beautiful interiors. <em>Clearer budgets.</em></h2>
+    <div class="calc">
+      <div id="calcIn"></div>
+      <div><div class="out" id="calcOut"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 PROCESS -->
+<section id="process" class="pad">
+  <div class="wrap">
+    <div class="eyebrow rv">Our process</div>
+    <h2 class="big rv" style="margin-top:18px">From first conversation to <em>final handover.</em></h2>
+    <div class="tl" id="tl"><div class="fill" id="tlFill"></div></div>
+  </div>
+</section>
+
+<!-- 11 WHY -->
+<section class="pad dark">
+  <div class="wrap">
+    <div class="eyebrow rv">Why design with us</div>
+    <h2 class="big rv" style="margin-top:18px">Promises we <em>can keep.</em></h2>
+    <div class="why rv" id="why"></div>
+  </div>
+</section>
+
+<!-- 12 FOUNDER -->
+<section class="pad">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:center" id="founder">
+    <div class="stage rv" style="aspect-ratio:4/5;background:linear-gradient(160deg,#F5A623,#C0144A 55%,#2D4F8E);display:flex;align-items:flex-end;padding:30px"><span style="font-family:var(--serif);font-size:28px;color:#fff">Founder photo<br><span class="small" style="font-family:var(--sans);letter-spacing:.2em;text-transform:uppercase">to be added</span></span></div>
+    <div>
+      <div class="eyebrow rv">Meet the mind behind the designs</div>
+      <h2 class="big rv" style="margin-top:18px">Saurabh</h2>
+      <p class="rv" style="font-family:var(--serif);font-size:21px;line-height:1.35;margin-top:22px">"[Founder's story in his own words: why he started Exquisite Designs, what he believes a home should feel like, and how he works with every client.]"</p>
+      <a href="#contact" class="btn gold mag rv" style="margin-top:34px">Talk to Saurabh</a>
+    </div>
+  </div>
+</section>
+
+<!-- 14 FAQ -->
+<section class="pad" style="background:var(--ivory2)">
+  <div class="wrap">
+    <div class="eyebrow rv">FAQs</div>
+    <h2 class="big rv" style="margin-top:18px">Everything you'd like <em>to know.</em></h2>
+    <div class="faq rv" id="faq"></div>
+  </div>
+</section>
+
+<!-- 15 CONTACT -->
+<section id="contact" class="pad dark">
+  <div class="wrap">
+    <div class="eyebrow rv">Book a consultation</div>
+    <h2 class="big rv" style="margin-top:18px">Let's create something <em>beautiful together.</em></h2>
+    <div class="grid">
+      <div class="rv">
+        <p class="muted" style="font-size:18px;max-width:440px">Tell us a little about your home. We will call you back to set up a first conversation, at the site or at our studio.</p>
+        <div style="margin-top:40px;line-height:2">
+          <div class="eyebrow" style="color:var(--gold2)">Studio</div>C703, 43 Privet Drive, Balewadi, Pune 411045
+          <div class="eyebrow" style="color:var(--gold2);margin-top:16px">Call or WhatsApp</div><a href="tel:+919168641904">+91 91686 41904</a>
+          <div class="eyebrow" style="color:var(--gold2);margin-top:16px">Email</div><a href="mailto:mail.exds@gmail.com">mail.exds@gmail.com</a>
+        </div>
+      </div>
+      <form class="rv" onsubmit="return sendForm(event)">
+        <div id="look"></div>
+        <div class="fld"><input required placeholder="Your name" id="fName"></div>
+        <div class="fld"><input required placeholder="Mobile number" type="tel" id="fPhone"></div>
+        <div class="fld"><select id="fType"><option>2 BHK apartment</option><option>1 BHK apartment</option><option>3 BHK apartment</option><option>4 BHK apartment</option><option>Villa or independent house</option><option>Office</option></select></div>
+        <div class="fld"><input placeholder="Locality, e.g. Baner, Wakad, Hinjewadi" id="fLoc"></div>
+        <div class="fld"><textarea rows="3" placeholder="What would you like to do?" id="fMsg"></textarea></div>
+        <button class="btn gold mag" style="margin-top:14px">Request a call back</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap grid">
+    <div><div class="logo" style="color:var(--ivory)"><img src="data:image/jpeg;base64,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" alt="" style="height:44px;border-radius:8px;background:#fff;padding:4px">Exquisite Designs</div><p style="margin-top:14px;max-width:380px">Interior design and turnkey execution for homes and workspaces in Pune.</p></div>
+    <div style="line-height:2"><a href="#services">Services</a><br><a href="#concepts">Design concepts</a><br><a href="#calc">Cost calculator</a><br><a href="#process">Our process</a></div>
+    <div style="line-height:2"><a href="#studio">Experience studio</a><br><a href="#quiz">Style quiz</a><br><a href="#contact">Contact</a></div>
+  </div>
+  <div class="wrap small" style="margin-top:40px">© 2026 Exquisite Designs, Pune</div>
+</footer>
+
+<a id="wa" href="https://wa.me/919168641904?text=Hi%20Exquisite%20Designs%2C%20I%27d%20like%20to%20discuss%20my%20home%20interiors." target="_blank" rel="noopener" aria-label="WhatsApp us"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Room illustration: one SVG drawn from options; layers L1..L5 build up ===== */
+var LOOK={wall:'#E9DFD0',wood:'#7A5236',floor:'#C9AE8A',fabric:'#B9A894',curtain:'#E8DCCB',marble:'#EEEAE4',kelvin:'warm',tod:'evening'};
+var TOD={morning:{sky1:'#CFE6F5',sky2:'#F6E9D2',sun:.85,amb:0,lights:.15,tint:'rgba(255,240,210,.06)'},afternoon:{sky1:'#9CCBEB',sky2:'#E4F0F7',sun:1,amb:0,lights:0,tint:'rgba(255,255,255,0)'},
+evening:{sky1:'#F0A770',sky2:'#6E5A86',sun:.5,amb:.22,lights:.8,tint:'rgba(120,60,30,.12)'},night:{sky1:'#151B33',sky2:'#2C2F52',sun:0,amb:.55,lights:1,tint:'rgba(10,12,30,.42)'}};
+var KEL={warm:'#FFC979',neutral:'#FFE8BE',cool:'#DCEBFF'};
+function shade(hex,p){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=function(c){return Math.max(0,Math.min(255,Math.round(c+(p<0?c*p:(255-c)*p))));};return '#'+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1);}
+function room(id,o,stage,opts){
+  o=Object.assign({},LOOK,o||{});opts=opts||{};var t=TOD[o.tod],lc=KEL[o.kelvin],u=id;
+  var s='<svg viewBox="0 0 1200 760" class="room" data-s="'+(stage===undefined?5:stage)+'" role="img" aria-label="Illustrated living room">'+
+  '<defs><linearGradient id="sky'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+t.sky1+'"/><stop offset="1" stop-color="'+t.sky2+'"/></linearGradient>'+
+  '<radialGradient id="glow'+u+'" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="'+lc+'" stop-opacity=".9"/><stop offset="1" stop-color="'+lc+'" stop-opacity="0"/></radialGradient>'+
+  '<linearGradient id="sun'+u+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6DC" stop-opacity=".55"/><stop offset="1" stop-color="#FFF6DC" stop-opacity="0"/></linearGradient>'+
+  '<pattern id="plank'+u+'" width="160" height="40" patternUnits="userSpaceOnUse"><rect width="160" height="40" fill="'+o.floor+'"/><path d="M0 39.5H160M80 0V40" stroke="'+shade(o.floor,-.18)+'" stroke-width="1.5"/></pattern>'+
+  '<pattern id="fab'+u+'" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="'+o.fabric+'"/><path d="M0 8 8 0" stroke="'+shade(o.fabric,-.08)+'" stroke-width="1"/></pattern></defs>'+
+  '<rect width="1200" height="760" fill="#F3ECE1"/>'+
+  /* L1 floor + walls */
+  '<g class="L L1"><rect x="0" y="0" width="1200" height="560" fill="'+o.wall+'"/><polygon points="0,560 1200,560 1200,760 0,760" fill="url(#plank'+u+')"/>'+
+  '<rect x="0" y="548" width="1200" height="12" fill="'+shade(o.wall,-.12)+'"/>'+
+  '<rect x="90" y="110" width="300" height="360" fill="url(#sky'+u+')"/><rect x="90" y="110" width="300" height="360" fill="none" stroke="#fff" stroke-width="10"/><path d="M240 110V470M90 290H390" stroke="#fff" stroke-width="6"/>'+
+  (t.sun?'<circle cx="'+(o.tod==='morning'?150:o.tod==='evening'?330:250)+'" cy="'+(o.tod==='evening'?400:o.tod==='morning'?380:170)+'" r="26" fill="#FFF3C9" opacity="'+t.sun+'"/>':'<circle cx="320" cy="170" r="18" fill="#F3F1E6"/><circle cx="150" cy="210" r="2" fill="#fff"/><circle cx="210" cy="150" r="2" fill="#fff"/><circle cx="350" cy="260" r="1.6" fill="#fff"/>')+
+  '<polygon points="90,470 390,470 560,760 0,760" fill="url(#sun'+u+')" opacity="'+t.sun+'"/></g>'+
+  /* L2 wall finish: panelling, ceiling cove, marble TV wall */
+  '<g class="L L2"><rect x="560" y="70" width="560" height="478" fill="'+o.marble+'"/><path d="M600 70 640 548M760 70 720 548M900 70 950 548M1050 70 1020 548" stroke="'+shade(o.marble,-.07)+'" stroke-width="2" fill="none"/>'+
+  '<rect x="0" y="0" width="1200" height="40" fill="'+shade(o.wall,.25)+'"/>'+
+  '<g fill="'+shade(o.wall,-.05)+'">'+[440,476,512].map(function(x){return '<rect x="'+x+'" y="70" width="26" height="478"/>';}).join('')+'</g>'+
+  '<rect x="60" y="80" width="40" height="470" fill="'+o.curtain+'"/><rect x="380" y="80" width="46" height="470" fill="'+o.curtain+'"/><path d="M70 80v470M84 80v470M392 80v470M408 80v470" stroke="'+shade(o.curtain,-.1)+'" stroke-width="3"/></g>'+
+  /* L3 furniture + cabinetry */
+  '<g class="L L3">'+
+  '<g class="tv"><rect x="600" y="430" width="480" height="70" rx="6" fill="'+o.wood+'"/><path d="M760 436v58M920 436v58" stroke="'+shade(o.wood,-.25)+'" stroke-width="2"/><rect x="600" y="498" width="480" height="8" fill="'+shade(o.wood,-.3)+'"/>'+
+  '<rect x="690" y="210" width="300" height="170" rx="6" fill="#151413"/><rect x="698" y="218" width="284" height="154" fill="'+(o.tod==='night'?'#24304a':'#2a2a2a')+'"/></g>'+
+  '<g class="sofa"><rect x="250" y="520" width="440" height="110" rx="28" fill="url(#fab'+u+')"/><rect x="230" y="560" width="480" height="96" rx="30" fill="'+shade(o.fabric,-.06)+'"/>'+
+  '<rect x="280" y="540" width="120" height="58" rx="18" fill="'+shade(o.fabric,.22)+'"/><rect x="540" y="540" width="120" height="58" rx="18" fill="'+shade(o.fabric,.22)+'"/><rect x="250" y="650" width="14" height="26" fill="'+shade(o.wood,-.3)+'"/><rect x="676" y="650" width="14" height="26" fill="'+shade(o.wood,-.3)+'"/></g>'+
+  '<ellipse cx="520" cy="712" rx="300" ry="34" fill="'+shade(o.floor,-.25)+'" opacity=".45"/>'+
+  '<g class="table"><ellipse cx="840" cy="660" rx="120" ry="24" fill="'+shade(o.wood,.1)+'"/><rect x="760" y="660" width="160" height="40" fill="'+shade(o.wood,-.15)+'"/><ellipse cx="840" cy="660" rx="120" ry="24" fill="'+o.marble+'" opacity=".9"/></g></g>'+
+  /* L4 lighting */
+  '<g class="L L4"><path d="M330 0V160M520 0V200" stroke="#3a3530" stroke-width="2"/><path d="M300 160h60l-12 30h-36Z" fill="'+'#F5A623'+'"/><path d="M490 200h60l-12 30h-36Z" fill="#F5A623"/>'+
+  '<g class="glow" opacity="'+t.lights+'"><ellipse cx="330" cy="215" rx="140" ry="90" fill="url(#glow'+u+')"/><ellipse cx="520" cy="255" rx="140" ry="90" fill="url(#glow'+u+')"/><rect x="560" y="40" width="640" height="18" fill="'+lc+'" opacity=".8"/><ellipse cx="840" cy="70" rx="360" ry="60" fill="url(#glow'+u+')"/><rect x="600" y="426" width="480" height="5" fill="'+lc+'"/></g></g>'+
+  /* L5 decor */
+  '<g class="L L5"><rect x="1100" y="420" width="60" height="80" rx="8" fill="#C9B79C"/><path d="M1130 420c-40-60-30-120 0-150 30 30 40 90 0 150Z" fill="#5F7A55"/><path d="M1130 420c-70-30-80-80-60-110 30 10 50 60 60 110Z" fill="#6E8A62"/>'+
+  '<rect x="780" y="110" width="120" height="70" fill="none" stroke="'+shade(o.wood,-.2)+'" stroke-width="5" opacity="0"/>'+
+  '<circle cx="640" cy="414" r="12" fill="#F5A623"/><rect x="1010" y="380" width="22" height="50" fill="#D8CBB6"/><rect x="1040" y="395" width="22" height="35" fill="'+o.wood+'"/>'+
+  '<rect x="800" y="640" width="30" height="14" rx="3" fill="#B8955A"/><rect x="0" y="0" width="1200" height="760" fill="'+t.tint+'" pointer-events="none"/></g>'+
+  /* blueprint lines */
+  '<g class="bp" fill="none" stroke="#2E5B8A" stroke-width="2" opacity=".8"><path class="draw" d="M0 560H1200M90 110H390V470H90ZM560 70H1120V548M600 430H1080V500H600ZM690 210H990V380H690ZM250 520H690V650H250Z"/><path class="draw" d="M720 660a120 24 0 1 0 240 0a120 24 0 1 0-240 0" /></g>';
+  if(opts.hot){s+=HOT.map(function(h,i){return '<g class="hs" data-i="'+i+'" data-cur="View"><circle class="r" cx="'+h.x+'" cy="'+h.y+'" r="14"/><circle class="p" cx="'+h.x+'" cy="'+h.y+'" r="12"/></g>';}).join('');}
+  return s+'</svg>';
+}
+/* simple empty room for "before" */
+function emptyRoom(){return '<svg viewBox="0 0 1200 760"><rect width="1200" height="760" fill="#D8D2C8"/><rect width="1200" height="560" fill="#E6E1D9"/><path d="M0 560H1200" stroke="#bfb7ab" stroke-width="10"/><rect x="0" y="560" width="1200" height="200" fill="#CFC8BC"/><rect x="90" y="110" width="300" height="360" fill="#BFD3DF"/><rect x="90" y="110" width="300" height="360" fill="none" stroke="#f2f2f2" stroke-width="10"/><path d="M240 110V470M90 290H390" stroke="#f2f2f2" stroke-width="6"/><circle cx="600" cy="30" r="10" fill="#fff"/><path d="M600 0v20" stroke="#888" stroke-width="2"/><rect x="900" y="420" width="16" height="24" fill="#fff" stroke="#bbb"/><path d="M200 690l60-20M820 640l90 30" stroke="#b8b0a4" stroke-width="3"/></svg>';}
+/* other "after" scenes */
+function kitchen(empty){return '<svg viewBox="0 0 1200 760"><rect width="1200" height="760" fill="'+(empty?'#D9D3C9':'#EFE8DD')+'"/><rect y="560" width="1200" height="200" fill="'+(empty?'#C7BFB2':'#B79C7C')+'"/>'+(empty?'<rect x="200" y="380" width="800" height="180" fill="#B9B1A5"/><rect x="200" y="370" width="800" height="14" fill="#8f877b"/><rect x="420" y="300" width="80" height="70" fill="#9d958a"/><path d="M220 120h300v180H220Z" fill="#cfc9bf"/>':
+'<rect x="120" y="80" width="960" height="190" rx="8" fill="#2F3B35"/><path d="M360 80v190M600 80v190M840 80v190" stroke="#1f2723" stroke-width="3"/><rect x="120" y="270" width="960" height="12" fill="#FFC979" opacity=".85"/><rect x="120" y="282" width="960" height="120" fill="#F3EEE7"/><path d="M120 330h960" stroke="#e3ddd3" stroke-width="2"/><rect x="120" y="400" width="960" height="18" fill="#EDE9E3"/><rect x="120" y="418" width="960" height="142" fill="#2F3B35"/><path d="M360 418v142M600 418v142M840 418v142" stroke="#1f2723" stroke-width="3"/>'+[240,480,720,960].map(function(x){return '<rect x="'+(x-30)+'" y="440" width="60" height="5" rx="2" fill="#F5A623"/>';}).join('')+'<rect x="660" y="350" width="120" height="50" rx="6" fill="#222"/><path d="M500 360q20-60 40 0" stroke="#999" stroke-width="6" fill="none"/><circle cx="300" cy="370" r="20" fill="#7FA06C"/>')+'</svg>';}
+function bedroom(empty){return '<svg viewBox="0 0 1200 760"><rect width="1200" height="760" fill="'+(empty?'#DCD5CB':'#E7DED2')+'"/><rect y="590" width="1200" height="170" fill="'+(empty?'#C6BEB1':'#A88565')+'"/>'+(empty?'<rect x="380" y="440" width="440" height="150" fill="#9b8f7f"/><rect x="380" y="380" width="440" height="70" fill="#8a7e6e"/><rect x="900" y="200" width="200" height="390" fill="#a49886"/>':
+'<rect x="300" y="170" width="600" height="300" rx="12" fill="#6B4A33"/><path d="M360 170v300M420 170v300M480 170v300M540 170v300M600 170v300M660 170v300M720 170v300M780 170v300M840 170v300" stroke="#5a3d29" stroke-width="2"/><rect x="300" y="160" width="600" height="8" fill="#FFC979"/><rect x="280" y="460" width="640" height="130" rx="18" fill="#EFE6DA"/><rect x="330" y="420" width="200" height="70" rx="22" fill="#D9C7AF"/><rect x="670" y="420" width="200" height="70" rx="22" fill="#D9C7AF"/><rect x="280" y="520" width="640" height="70" rx="16" fill="#8E6F55"/><rect x="170" y="470" width="90" height="120" rx="8" fill="#6B4A33"/><circle cx="215" cy="440" r="26" fill="#FFE2A8"/><rect x="940" y="470" width="90" height="120" rx="8" fill="#6B4A33"/><circle cx="985" cy="440" r="26" fill="#FFE2A8"/>')+'</svg>';}
+function balcony(empty){return '<svg viewBox="0 0 1200 760"><rect width="1200" height="760" fill="#BFDCEB"/><rect y="520" width="1200" height="240" fill="'+(empty?'#BDB5A8':'#9A7B5E')+'"/><path d="M0 520h1200" stroke="#888" stroke-width="6"/>'+[...Array(13)].map(function(_,i){return '<path d="M'+(i*100)+' 400v120" stroke="#777" stroke-width="5"/>';}).join('')+'<path d="M0 400h1200" stroke="#777" stroke-width="8"/>'+(empty?'<rect x="820" y="440" width="120" height="90" fill="#9a9184"/><rect x="200" y="470" width="60" height="60" fill="#a59c8f"/>':
+'<rect x="140" y="470" width="420" height="110" rx="26" fill="#E9DDCB"/><rect x="170" y="440" width="120" height="60" rx="18" fill="#F5A623"/><circle cx="760" cy="560" r="70" fill="#D9C7AF"/><path d="M0 120q300 60 600 0t600 0" stroke="#5a4b3c" stroke-width="2" fill="none"/>'+[100,250,400,550,700,850,1000,1150].map(function(x,i){return '<circle cx="'+x+'" cy="'+(140-Math.abs(Math.sin(i))*10)+'" r="9" fill="#FFD68A"/>';}).join('')+'<path d="M1000 520c-30-90 0-160 40-200 40 40 60 110 30 200Z" fill="#5F7A55"/><path d="M920 520c-40-70-30-130 0-160 30 30 40 90 0 160Z" fill="#6E8A62"/><rect x="900" y="500" width="160" height="60" rx="8" fill="#B79C7C"/>')+'</svg>';}
+function office(empty){return '<svg viewBox="0 0 1200 760"><rect width="1200" height="760" fill="'+(empty?'#D8D8D4':'#EDE6DA')+'"/><rect y="580" width="1200" height="180" fill="'+(empty?'#BFBFB9':'#7A5A41')+'"/>'+(empty?'<rect x="300" y="430" width="600" height="20" fill="#999"/><path d="M320 450v130M880 450v130" stroke="#888" stroke-width="10"/><rect x="520" y="340" width="160" height="90" fill="#777"/>':
+'<rect x="0" y="0" width="1200" height="580" fill="#E9E1D3"/>'+[...Array(10)].map(function(_,i){return '<rect x="'+(60+i*110)+'" y="60" width="90" height="300" rx="45" fill="#D7C9B2"/>';}).join('')+'<rect x="260" y="440" width="680" height="26" rx="6" fill="#5B3B26"/><path d="M300 466v114M900 466v114" stroke="#2a2522" stroke-width="10"/><rect x="460" y="300" width="280" height="140" rx="8" fill="#1d1d1d"/><rect x="560" y="440" width="80" height="6" fill="#333"/><rect x="520" y="470" width="160" height="110" rx="30" fill="#3E4A43"/><path d="M1080 580c-40-110-10-200 40-240 40 50 50 150 20 240Z" fill="#5F7A55"/>')+'</svg>';}
+
+/* ===== Hotspots ===== */
+var HOT=[{x:470,y:560,t:'Three-seater sofa',m:'Kiln-dried hardwood frame, high-resilience foam',f:'Fabric of your choice, with removable covers',p:'Low back and deep seat for long, relaxed evenings.',r:'₹ 65,000 to 1,40,000 (indicative)',a:'Leatherette, boucle, linen blend'},
+{x:840,y:465,t:'TV unit and marble wall',m:'18 mm BWP ply, laminate or veneer, Italian-look marble panel',f:'Matte laminate with hidden handles',p:'Clean lines, concealed wiring and a cove light that floats the unit.',r:'₹ 1,200 to 2,400 per sq ft (indicative)',a:'Fluted panels, PU paint, walnut veneer'},
+{x:520,y:230,t:'Pendant and cove lighting',m:'Brass-finish pendants, 2700 K LED cove strips',f:'Dimmable scenes for day, evening and night',p:'Layered light: ambient from the cove, warm pools over seating.',r:'₹ 18,000 to 55,000 per room (indicative)',a:'Track lights, linear profile lights'},
+{x:200,y:300,t:'Curtains and window',m:'Sheer layer with blackout behind, on ceiling tracks',f:'Floor-to-ceiling drop to make the room feel taller',p:'Soft daylight in the morning, full privacy at night.',r:'₹ 250 to 650 per sq ft (indicative)',a:'Roman blinds, motorised tracks'}];
+
+/* ===== Hero: timed build ===== */
+var heroEl=document.getElementById('heroStage');function heroGo(){heroEl.classList.add('show');setTimeout(function(){document.getElementById('heroText').classList.add('in');},500);}
+var hi=heroEl.querySelector('img');if(hi.complete){heroGo();}else{hi.onload=heroGo;setTimeout(heroGo,2500);}
+document.getElementById('menuRoom').innerHTML='<img src="img/bedroom-s.webp" alt="" style="display:block;width:100%">';
+
+/* ===== Scroll story ===== */
+var storyEl=document.getElementById('storyStage');storyEl.innerHTML=room('s',{tod:'evening'},0);
+var storyRoom=storyEl.querySelector('.room'),storySec=document.getElementById('story'),stepEls=[].slice.call(document.querySelectorAll('#storySteps li'));
+
+/* ===== Services ===== */
+var SV=[['Residential','Complete homes, from 1 BHK apartments to villas, designed around how your family lives.','M4 11 12 4l8 7v9H4Z'],['Modular kitchens','Kitchens planned for Indian cooking: storage, workflow, ventilation and easy cleaning.','M4 6h16v5H4ZM4 13h16v7H4Z'],['Turnkey execution','One team from design to handover: civil, carpentry, electrical, ceiling and painting.','M12 3v18M3 12h18'],['Renovation','Refresh an existing home without starting from scratch: new finishes, storage and light.','M5 19 19 5M14 5h5v5'],['Commercial','Offices and studios that look sharp and help people work well.','M4 20V8l8-4 8 4v12ZM9 20v-6h6v6'],['Design consultancy','Layouts, 3D views, mood boards and material guidance if you have your own team.','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v5l3 3']];
+document.getElementById('cards').innerHTML=SV.map(function(s,i){return '<div class="card rv tilt" style="transition-delay:'+(i*.07)+'s"><div><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="'+['#F5A623','#E8650A','#C0144A','#5A1A6E','#1E88D0','#2D4F8E'][i]+'" stroke-width="1.8"><path d="'+s[2]+'"/></svg></div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div><div class="n">0'+(i+1)+'</div></div>';}).join('');
+var SP=['Living room','Bedroom','Modular kitchen','Bathroom','Balcony','Dining','Kids\' room','Study','Pooja room','Foyer'];
+document.getElementById('marq').innerHTML=(SP.concat(SP)).map(function(x,i){return '<span>'+x+'</span><i>✦</i>';}).join('');
+
+/* ===== Before / after ===== */
+function ph(n,a){return '<img class="ph" src="img/'+n+'.webp" alt="'+a+'" loading="lazy" draggable="false">';}
+var BA=[['Empty apartment',emptyRoom(),ph('living','Finished living room')],['Old kitchen',kitchen(1),ph('kitchen','Finished modular kitchen')],['Bedroom',bedroom(1),ph('bedroom','Finished master bedroom')],['Unused balcony',balcony(1),ph('balcony','Finished balcony lounge')],['Home office',office(1),office(0)]];
+function baShow(i){document.getElementById('baBefore').innerHTML=BA[i][1];document.getElementById('baAfter').innerHTML=BA[i][2];[].forEach.call(document.querySelectorAll('#baTabs .chip'),function(c,k){c.classList.toggle('on',k===i);});baSet(.5,true);}
+document.getElementById('baTabs').innerHTML=BA.map(function(b,i){return '<button class="chip" onclick="baShow('+i+')">'+b[0]+'</button>';}).join('');
+var baEl=document.getElementById('ba'),baDrag=false;
+function baSet(p,anim){p=Math.max(0,Math.min(1,p));var a=document.getElementById('baAfter'),h=document.getElementById('baHandle');a.style.transition=h.style.transition=anim?'all .8s cubic-bezier(.22,1,.36,1)':'none';a.style.clipPath='inset(0 0 0 '+(p*100)+'%)';h.style.left=(p*100)+'%';}
+function baMove(e){var r=baEl.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;baSet(x/r.width);}
+baEl.addEventListener('pointerdown',function(e){baDrag=true;baMove(e);});window.addEventListener('pointerup',function(){baDrag=false;});baEl.addEventListener('pointermove',function(e){if(baDrag){baMove(e);}});
+baShow(0);
+
+/* ===== Experience studio ===== */
+var OPT={wall:['#E9DFD0','#DCE3D8','#E8D5CF','#D7DDE4','#F2EFEA','#CDBBA5'],wood:['#7A5236','#A47B55','#3E2A1E','#C9A982','#5A5A58'],floor:['#C9AE8A','#9C7451','#D9D3CA','#6F5440','#BFB4A6'],fabric:['#B9A894','#2D4F8E','#5A1A6E','#C0144A','#E8650A','#E5DCCE'],curtain:['#E8DCCB','#F5D9A8','#C9D9EC','#E9C6D2'],marble:['#EEEAE4','#E7DDD0','#D6D3CE','#2E2C2B']};
+var OPTN={wall:'Wall colour',wood:'Wood finish',floor:'Flooring',fabric:'Sofa fabric',curtain:'Curtains',marble:'Feature wall marble'};
+function studioDraw(){document.getElementById('studioStage').innerHTML=room('x',LOOK,5,{hot:true})+'<div id="hsCard"></div>';bindHot();}
+function panelDraw(){
+  var h=Object.keys(OPT).map(function(k){return '<h4>'+OPTN[k]+'</h4><div class="sw">'+OPT[k].map(function(c){return '<button aria-label="'+OPTN[k]+' '+c+'" class="'+(LOOK[k]===c?'on':'')+'" style="background:'+c+'" onclick="setLook(\''+k+'\',\''+c+'\')"></button>';}).join('')+'</div>';}).join('');
+  h+='<h4>Time of day</h4><div class="tod">'+['morning','afternoon','evening','night'].map(function(t){return '<button class="'+(LOOK.tod===t?'on':'')+'" onclick="setLook(\'tod\',\''+t+'\')">'+t[0].toUpperCase()+t.slice(1)+'</button>';}).join('')+'</div>';
+  h+='<h4>Light colour</h4><div class="tod" style="grid-template-columns:repeat(3,1fr)">'+[['warm','Warm 2700K'],['neutral','Neutral 4000K'],['cool','Cool 6000K']].map(function(t){return '<button class="'+(LOOK.kelvin===t[0]?'on':'')+'" onclick="setLook(\'kelvin\',\''+t[0]+'\')">'+t[1]+'</button>';}).join('')+'</div>';
+  h+='<button class="btn gold mag" style="margin-top:26px;width:100%;justify-content:center" onclick="getLook()">Get this look</button>';
+  document.getElementById('panel').innerHTML=h;}
+function setLook(k,v){LOOK[k]=v;studioDraw();panelDraw();}
+function bindHot(){var st=document.getElementById('studioStage'),card=document.getElementById('hsCard');
+  [].forEach.call(st.querySelectorAll('.hs'),function(g){g.addEventListener('click',function(e){e.stopPropagation();var h=HOT[g.getAttribute('data-i')],r=st.getBoundingClientRect(),sx=r.width/1200;
+    card.innerHTML='<h5>'+h.t+'</h5><dl><dt>Material</dt><dd>'+h.m+'</dd><dt>Finish</dt><dd>'+h.f+'</dd><dt>Design idea</dt><dd>'+h.p+'</dd><dt>Indicative price</dt><dd>'+h.r+'</dd><dt>Also available in</dt><dd>'+h.a+'</dd></dl>';
+    var x=h.x*sx+20,y=h.y*sx-40;if(x+280>r.width){x=h.x*sx-290;}card.style.left=Math.max(8,x)+'px';card.style.top=Math.max(8,Math.min(y,r.height-330))+'px';card.classList.add('on');});});
+  st.onclick=function(){card.classList.remove('on');};}
+function getLook(){var nm=function(k){return OPTN[k]+': '+(OPT[k].indexOf(LOOK[k])+1);};var t='Look chosen: '+['wall','wood','floor','fabric','marble'].map(nm).join(', ')+', '+LOOK.tod+' light, '+LOOK.kelvin+' white.';var l=document.getElementById('look');l.style.display='block';l.textContent=t;document.getElementById('fMsg').value=t;location.hash='#contact';toast('Your look is added to the enquiry.');}
+studioDraw();panelDraw();
+
+/* ===== Concepts ===== */
+var CON=[['The Ivory Residence','Contemporary 3 BHK · Living room','A book-matched marble TV wall framed in walnut, a curved boucle sofa and a cove ceiling that glows at sunset.',{tod:'evening'},'living'],['Urban Serenity','Modular kitchen','Navy handleless cabinets, a quartz waterfall island, brass pendants and morning light.',{tod:'morning'},'kitchen'],['The Walnut House','Master bedroom','Fluted walnut and a channel-tufted headboard wall, bronze-glass wardrobes and warm hidden light.',{tod:'night'},'bedroom'],['Modern Maharaja','Dining and pooja','A walnut dining table with cane chairs, and a carved mandir with a backlit jaali.',{tod:'afternoon'},'dining'],['The Green Retreat','Balcony lounge','Deck tiles, built-in seating, a vertical garden and string lights over the city.',{tod:'evening'},'balcony'],['Studio 850','Compact smart apartment','Every inch working: fold-away desk, lofts and mirrored storage.',{wall:'#D7DDE4',wood:'#5A5A58',fabric:'#3F4B5E',floor:'#BFB4A6',tod:'morning'}]];
+document.getElementById('hscroll').innerHTML=CON.map(function(c,i){return '<article class="proj"><div class="art">'+(c[4]?'<img src="img/'+c[4]+'-s.webp" alt="'+c[0]+'" loading="lazy" draggable="false">':room('c'+i,c[3]))+'</div><div class="meta"><span class="badge">Design concept</span><h3>'+c[0]+'</h3><div class="eyebrow" style="margin:6px 0 10px">'+c[1]+'</div><p class="muted">'+c[2]+'</p></div></article>';}).join('');
+var hs=document.getElementById('hscroll'),hsDown=false,hsX=0,hsL=0;
+hs.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'){return;}hsDown=true;hsX=e.clientX;hsL=hs.scrollLeft;hs.style.scrollSnapType='none';});
+window.addEventListener('pointerup',function(){if(hsDown){hsDown=false;hs.style.scrollSnapType='';}});
+hs.addEventListener('pointermove',function(e){if(hsDown){hs.scrollLeft=hsL-(e.clientX-hsX);}});
+
+/* ===== Quiz ===== */
+var Q=[['Which living room appeals to you?',[['Calm and airy',['#F2EFEA','#C9A982','#DCE3D8'],'s'],['Rich and warm',['#5B3B26','#B8955A','#E8D5CF'],'l'],['Bold and graphic',['#1E1C1A','#C48B6B','#D7DDE4'],'m'],['Earthy and natural',['#6E7F6A','#A47B55','#E9DFD0'],'n']]],
+['Which colour palette do you prefer?',[['Ivory and oak',['#F7F2EA','#D9C7AF','#C9A982'],'s'],['Walnut and gold',['#3E2A1E','#B8955A','#EFE7DA'],'l'],['Charcoal and terracotta',['#2B2825','#C48B6B','#BFB4A6'],'m'],['Sage and linen',['#9FAF9A','#E5DCCE','#6E7F6A'],'n']]],
+['How do you like your spaces?',[['Open and uncluttered',['#FFFFFF','#EFE7DA','#E2D6C3'],'s'],['Cosy and layered',['#8C6A80','#CBB89A','#5B3B26'],'l'],['Sleek and statement',['#151413','#5A5A58','#D9BC86'],'m'],['Full of plants and light',['#5F7A55','#CFE6F5','#E9DFD0'],'n']]],
+['Which lighting feels like home?',[['Soft daylight',['#FFF6DC','#F7F2EA','#E4F0F7'],'s'],['Warm golden evening',['#FFC979','#B8955A','#5B3B26'],'l'],['Dramatic accent lights',['#1E1C1A','#FFE8BE','#2B2825'],'m'],['Sunlit and breezy',['#F6E9D2','#9CCBEB','#9FAF9A'],'n']]]];
+var PROF={s:['Serene Minimalist','You love clean lines, light woods and calm spaces where nothing is out of place. A home that helps you slow down.','ivory, light oak, stone and soft sage','kitchen'],l:['Warm Luxurious','You are drawn to rich textures, walnut, brass and layered evening light. A home that feels like a fine hotel.','walnut, champagne gold, ivory and plum','bedroom'],m:['Modern Statement','You like contrast, sleek finishes and one bold idea per room. A home with confidence.','marble, walnut, bronze and jewel-toned accents','living'],n:['Warm Contemporary','You appreciate natural textures, plants and warm light in functional spaces that feel inviting.','muted olive, teak, linen and terracotta','balcony']};
+var qi=0,qa=[];
+function quiz(){var b=document.getElementById('quizBox');
+  if(qi>=Q.length){var cnt={};qa.forEach(function(a){cnt[a]=(cnt[a]||0)+1;});var k=Object.keys(cnt).sort(function(a,c){return cnt[c]-cnt[a];})[0],p=PROF[k];
+    b.innerHTML='<div class="fade" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center" id="qres"><div><div class="eyebrow">Your design personality</div><h2 style="font-size:clamp(34px,3.6vw,50px);margin:12px 0 16px">'+p[0]+'</h2><p>'+p[1]+'</p><p class="muted" style="margin-top:12px">Your palette: '+p[2]+'.</p><div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap"><a href="#contact" class="btn gold mag" onclick="document.getElementById(\'fMsg\').value=\'My style: '+p[0]+'\'">Get a personalised consultation</a><button class="btn line" onclick="qi=0;qa=[];quiz()">Retake</button></div></div><div class="stage photo" style="aspect-ratio:16/10"><img src="img/'+p[3]+'-s.webp" alt="'+p[0]+' interior"></div></div>';
+    if(window.innerWidth<800){document.getElementById('qres').style.gridTemplateColumns='1fr';}return;}
+  var q=Q[qi];b.innerHTML='<div class="fade"><div class="eyebrow">Question '+(qi+1)+' of '+Q.length+'</div><h3 style="font-size:clamp(24px,2.4vw,32px);margin-top:10px">'+q[0]+'</h3><div class="qopts">'+q[1].map(function(o){return '<button class="qopt" onclick="qa.push(\''+o[2]+'\');qi++;quiz()"><div class="sw2">'+o[1].map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</div><span>'+o[0]+'</span></button>';}).join('')+'</div><div class="qprog"><i style="width:'+(qi/Q.length*100)+'%"></i></div></div>';}
+quiz();
+
+/* ===== Cost calculator (indicative placeholder rates, to be set by Exquisite Designs) ===== */
+var RATE={finish:{Essential:1300,Premium:1900,Luxury:2900},kitchen:{'Semi-modular':180000,'Modular':320000,'Custom luxury':560000},wardrobe:{Hinged:1350,Sliding:1750,'Walk-in':2600},extras:{'False ceiling':130,'Lighting':90,'Loose furniture':260,'Civil work':160,'Painting':45}};
+var CI={type:'Apartment',cfg:'2 BHK',area:1050,status:'New',finish:'Premium',kitchen:'Modular',wcount:2,wtype:'Sliding',extras:{'False ceiling':1,'Lighting':1,'Painting':1}};
+function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
+function calcDraw(){
+  var chips=function(k,list){return '<div class="tabs" style="margin-top:0">'+list.map(function(v){return '<button class="chip'+(CI[k]===v?' on':'')+'" onclick="CI.'+k+'=\''+v+'\';calcDraw()">'+v+'</button>';}).join('')+'</div>';};
+  document.getElementById('calcIn').innerHTML=
+  '<div class="f"><label class="t">Property type</label>'+chips('type',['Apartment','Villa','Independent house','Office'])+'</div>'+
+  '<div class="f"><label class="t">Configuration</label>'+chips('cfg',['1 BHK','2 BHK','3 BHK','4 BHK'])+'</div>'+
+  '<div class="f"><label class="t">Carpet area: <span id="areaV" style="color:var(--ivory)">'+CI.area+' sq ft</span></label><input type="range" min="400" max="4000" step="50" value="'+CI.area+'" oninput="CI.area=+this.value;document.getElementById(\'areaV\').textContent=this.value+\' sq ft\';calcOut()"></div>'+
+  '<div class="f"><label class="t">Property status</label>'+chips('status',['New','Existing','Under renovation'])+'</div>'+
+  '<div class="f"><label class="t">Finish</label>'+chips('finish',['Essential','Premium','Luxury'])+'</div>'+
+  '<div class="f"><label class="t">Kitchen</label>'+chips('kitchen',['Semi-modular','Modular','Custom luxury'])+'</div>'+
+  '<div class="f"><label class="t">Wardrobes: <span id="wV" style="color:var(--ivory)">'+CI.wcount+'</span></label><input type="range" min="0" max="6" value="'+CI.wcount+'" oninput="CI.wcount=+this.value;document.getElementById(\'wV\').textContent=this.value;calcOut()">'+chips('wtype',['Hinged','Sliding','Walk-in'])+'</div>'+
+  '<div class="f"><label class="t">Also include</label><div class="tabs" style="margin-top:0">'+Object.keys(RATE.extras).map(function(x){return '<button class="chip'+(CI.extras[x]?' on':'')+'" onclick="CI.extras[\''+x+'\']=!CI.extras[\''+x+'\'];calcDraw()">'+x+'</button>';}).join('')+'</div></div>';
+  calcOut();}
+function calcOut(){var a=CI.area,f=RATE.finish[CI.finish],mul=(CI.type==='Villa'||CI.type==='Independent house'?1.12:CI.type==='Office'?.9:1)*(CI.status==='Under renovation'?1.08:CI.status==='Existing'?1.04:1);
+  var rows=[['Living, dining and bedroom woodwork',a*f*.42*mul],['Kitchen ('+CI.kitchen.toLowerCase()+')',RATE.kitchen[CI.kitchen]*(CI.finish==='Luxury'?1.3:CI.finish==='Essential'?.85:1)],['Wardrobes ('+CI.wcount+' '+CI.wtype.toLowerCase()+')',CI.wcount*7*8*RATE.wardrobe[CI.wtype]*(CI.finish==='Luxury'?1.25:1)]];
+  Object.keys(RATE.extras).forEach(function(x){if(CI.extras[x]){rows.push([x,a*RATE.extras[x]*mul]);}});
+  rows.push(['Design and project management',rows.reduce(function(n,r){return n+r[1];},0)*.1]);
+  var t=rows.reduce(function(n,r){return n+r[1];},0),lo=t*.9,hi=t*1.12;
+  document.getElementById('calcOut').innerHTML='<div class="eyebrow">Indicative estimate</div><div class="tot" style="margin:12px 0 6px">'+inr(Math.round(lo/1000)*1000)+' to '+inr(Math.round(hi/1000)*1000)+'</div><div class="muted small">'+CI.cfg+' '+CI.type.toLowerCase()+', '+a+' sq ft, '+CI.finish.toLowerCase()+' finish</div><div class="brk" style="margin-top:22px">'+rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+inr(r[1])+'</b></div>';}).join('')+'</div><p class="small muted" style="margin-top:16px">Placeholder rates for the prototype. Exquisite Designs will set and review the real rates before this goes live. GST extra. A site visit gives the exact figure.</p><a href="#contact" class="btn gold mag" style="margin-top:18px" onclick="document.getElementById(\'fMsg\').value=\'Estimate: '+CI.cfg+', '+a+' sq ft, '+CI.finish+', about '+inr(t)+'\'">Get a detailed quotation</a>';}
+calcDraw();
+
+/* ===== Process, why, FAQ ===== */
+var PR=[['Discover','We understand your lifestyle, needs and budget, at your site or our studio.'],['Imagine','Layouts, mood boards and design concepts for every room.'],['Visualise','See your future home in detailed 3D views before anything is built.'],['Personalise','Choose materials, colours, finishes and fittings with us.'],['Create','Our team runs execution with quality checks at every stage.'],['Welcome home','We finish the last details, deep clean and hand over your keys.']];
+document.getElementById('tl').insertAdjacentHTML('beforeend',PR.map(function(p,i){return '<div class="tli rv"><div class="dot">0'+(i+1)+'</div><div><h3>'+p[0]+'</h3><p class="muted" style="max-width:560px;margin-top:8px">'+p[1]+'</p></div></div>';}).join(''));
+var WHY=[['One team, start to finish','Design, carpentry, civil, electrical and painting handled together, so you have one point of contact.'],['A written quotation','Every item, material and brand listed before work starts, with a clear payment schedule.'],['Materials you can name','Ply, laminate, hardware and paint brands written down for each item.'],['See it before it is built','3D views of your rooms, so there are no surprises on site.']];
+document.getElementById('why').innerHTML=WHY.map(function(w,i){return '<div><span class="eyebrow">0'+(i+1)+'</span><h3>'+w[0]+'</h3><p class="muted">'+w[1]+'</p></div>';}).join('');
+var FAQ=[['How much does a 2 BHK interior cost in Pune?','It depends on area, finish and scope. Use the cost calculator above for a starting range, then we confirm the exact figure after a site visit and a written quotation.'],['How long does a full home take?','A typical 2 or 3 BHK takes about 6 to 10 weeks from design sign-off, depending on scope and material lead times.'],['Do you only design, or also execute?','Both. You can take design consultancy alone, or a turnkey project where we handle everything up to handover.'],['Which brands do you use?','We write the brands into your quotation, for example ply, laminate, hardware and paint, so you know exactly what you get.'],['Can I see my home before work starts?','Yes. We share layouts and 3D views of each room for your approval before execution begins.'],['Which areas do you serve?','We work across Pune, including Baner, Balewadi, Wakad, Hinjewadi and nearby areas. Ask us about your location.']];
+document.getElementById('faq').innerHTML=FAQ.map(function(f){return '<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>';}).join('');
+
+/* ===== Interactions: reveal, scroll, cursor, magnetic, tilt ===== */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');}});},{threshold:.15});
+function watch(){[].forEach.call(document.querySelectorAll('.rv:not(.on)'),function(el){io.observe(el);});}
+watch();
+var it=document.getElementById('introText');it.innerHTML=it.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>';}).join(' ');
+var words=[].slice.call(it.querySelectorAll('.w'));
+var nav=document.getElementById('nav'),tlEl=document.getElementById('tl'),tlFill=document.getElementById('tlFill'),tlis=[].slice.call(document.querySelectorAll('.tli'));
+function onScroll(){var y=window.scrollY,vh=window.innerHeight;nav.classList.toggle('solid',y>40);
+  var r=storySec.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-vh))),s=Math.min(5,Math.floor(p*6));
+  storyRoom.setAttribute('data-s',s);stepEls.forEach(function(li,i){li.classList.toggle('on',i<=s);});document.getElementById('storyBar').style.transform='scaleX('+p+')';
+  var ir=it.getBoundingClientRect(),ip=Math.max(0,Math.min(1,(vh*.85-ir.top)/(ir.height+vh*.35)));words.forEach(function(w,i){w.style.opacity=i/words.length<ip?1:.12;});
+  var tr=tlEl.getBoundingClientRect(),tp=Math.max(0,Math.min(1,(vh*.6-tr.top)/tr.height));tlFill.style.height=(tp*100)+'%';tlis.forEach(function(t){t.classList.toggle('on',t.getBoundingClientRect().top<vh*.6);});
+  var hr=document.getElementById('heroStage');if(y<vh){hr.style.transform='translateY('+(y*.08)+'px)';}
+  [].forEach.call(document.querySelectorAll('[data-par]'),function(im){var b=im.parentNode.getBoundingClientRect();if(b.bottom>0&&b.top<vh){im.style.transform='translateY('+((b.top/vh)*-12)+'%)';}});}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+var cur=document.getElementById('cur'),cx=0,cy=0,tx=0,ty=0;
+window.addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;var t=e.target.closest&&e.target.closest('[data-cur]');cur.classList.toggle('big',!!t);cur.textContent=t?t.getAttribute('data-cur'):'';});
+(function loop(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop);})();
+document.addEventListener('pointermove',function(e){var m=e.target.closest&&e.target.closest('.mag');[].forEach.call(document.querySelectorAll('.mag'),function(b){if(b!==m){b.style.transform='';}});if(m){var r=m.getBoundingClientRect();m.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)';}
+  var c=e.target.closest&&e.target.closest('.tilt');[].forEach.call(document.querySelectorAll('.tilt'),function(b){if(b!==c){b.style.transform='';}});if(c&&matchMedia('(hover:hover)').matches){var q=c.getBoundingClientRect(),px=(e.clientX-q.left)/q.width-.5,py=(e.clientY-q.top)/q.height-.5;c.style.transform='rotateY('+(px*14)+'deg) rotateX('+(-py*14)+'deg) translateZ(0)';}});
+function menu(o){document.getElementById('menu').classList.toggle('open',o);}
+document.getElementById('menuBtn').onclick=function(){menu(true);};
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on');},3200);}
+function sendForm(e){e.preventDefault();var n=document.getElementById('fName').value,ph=document.getElementById('fPhone').value,msg='Hi Exquisite Designs, I am '+n+' ('+ph+'). '+document.getElementById('fType').value+(document.getElementById('fLoc').value?', '+document.getElementById('fLoc').value:'')+'. '+document.getElementById('fMsg').value;
+  window.open('https://wa.me/919168641904?text='+encodeURIComponent(msg),'_blank');toast('Thank you, '+n+'. Opening WhatsApp to send your request.');return false;}
+</script>
+</body>
+</html>
