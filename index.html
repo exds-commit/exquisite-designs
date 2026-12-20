@@ -395,9 +395,9 @@ footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
     <div class="stage rv" style="aspect-ratio:4/5;background:linear-gradient(160deg,#F5A623,#C0144A 55%,#2D4F8E);display:flex;align-items:flex-end;padding:30px"><span style="font-family:var(--serif);font-size:28px;color:#fff">Founder photo<br><span class="small" style="font-family:var(--sans);letter-spacing:.2em;text-transform:uppercase">to be added</span></span></div>
     <div>
       <div class="eyebrow rv">Meet the mind behind the designs</div>
-      <h2 class="big rv" style="margin-top:18px">Saurabh</h2>
+      <h2 class="big rv" style="margin-top:18px">Ruchi</h2>
       <p class="rv" style="font-family:var(--serif);font-size:21px;line-height:1.35;margin-top:22px">"[Founder's story in his own words: why he started Exquisite Designs, what he believes a home should feel like, and how he works with every client.]"</p>
-      <a href="#contact" class="btn gold mag rv" style="margin-top:34px">Talk to Saurabh</a>
+      <a href="#contact" class="btn gold mag rv" style="margin-top:34px">Talk to Ruchi</a>
     </div>
   </div>
 </section>
@@ -605,7 +605,7 @@ function calcOut(){var a=CI.area,ex=Object.keys(RATE.extras).filter(function(x){
   var wk=(a<900?'5 to 7':a<1500?'6 to 9':a<2500?'8 to 12':'10 to 16')+' weeks';
   var rows=[['Home',CI.cfg+' '+CI.type.toLowerCase()+', about '+a+' sq ft, '+CI.status.toLowerCase()],['Kitchen',CI.kitchen],['Wardrobes',CI.wcount?CI.wcount+' '+CI.wtype.toLowerCase():'None'],['Finish',CI.finish+': '+MAT[CI.finish]],['Also included',ex.length?ex.join(', '):'Nothing extra'],['Design and site supervision','Included'],['Typical timeline',wk+' after design sign-off']];
   var msg='Hi Exquisite Designs, please share an estimate. '+rows.map(function(r){return r[0]+': '+r[1];}).join('. ')+'.';
-  document.getElementById('calcOut').innerHTML='<div class="eyebrow">Your interior plan</div><div class="tot" style="margin:12px 0 18px;font-size:clamp(26px,2.6vw,34px)">'+CI.cfg+', '+CI.finish.toLowerCase()+' finish</div><div class="brk">'+rows.map(function(r){return '<div><span>'+r[0]+'</span><b style="text-align:right;max-width:62%">'+r[1]+'</b></div>';}).join('')+'</div><p class="small muted" style="margin-top:16px">Every home is different, so we do not show a price from a few clicks. Send this plan and Saurabh will reply with a ballpark the same day, and an exact quotation after a site visit.</p><a class="btn gold mag" style="margin-top:18px" target="_blank" rel="noopener" href="https://wa.me/919168641904?text='+encodeURIComponent(msg)+'">Get my estimate on WhatsApp</a>';}
+  document.getElementById('calcOut').innerHTML='<div class="eyebrow">Your interior plan</div><div class="tot" style="margin:12px 0 18px;font-size:clamp(26px,2.6vw,34px)">'+CI.cfg+', '+CI.finish.toLowerCase()+' finish</div><div class="brk">'+rows.map(function(r){return '<div><span>'+r[0]+'</span><b style="text-align:right;max-width:62%">'+r[1]+'</b></div>';}).join('')+'</div><p class="small muted" style="margin-top:16px">Every home is different, so we do not show a price from a few clicks. Send this plan and Ruchi will reply with a ballpark the same day, and an exact quotation after a site visit.</p><a class="btn gold mag" style="margin-top:18px" target="_blank" rel="noopener" href="https://wa.me/919168641904?text='+encodeURIComponent(msg)+'">Get my estimate on WhatsApp</a>';}
 calcDraw();
 
 /* ===== Process, why, FAQ ===== */
