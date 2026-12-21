@@ -148,7 +148,7 @@ nav.solid{background:rgba(247,242,234,.88);box-shadow:0 10px 40px rgba(30,28,26,
 .dark .chip{border-color:#433a66}
 .dark .chip.on,.dark .chip:hover{background:var(--grad);color:#fff;border-color:transparent}
 /* visualiser */
-#studio .grid{display:grid;grid-template-columns:1.35fr .9fr;gap:40px;margin-top:50px;align-items:start}
+#studio .grid{display:grid;grid-template-columns:1.7fr .9fr;gap:40px;margin-top:50px;align-items:start}
 @media (max-width:980px){#studio .grid{grid-template-columns:1fr}}
 .panel{background:var(--char2);border-radius:22px;padding:26px}
 .panel h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin:18px 0 10px;font-weight:600}
@@ -160,6 +160,16 @@ nav.solid{background:rgba(247,242,234,.88);box-shadow:0 10px 40px rgba(30,28,26,
 .tod{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tod button{padding:10px 4px;border-radius:12px;border:1px solid #433a66;font-size:12px}
 .tod button.on{background:var(--grad);color:#fff;border-color:transparent}
+#studioStage{aspect-ratio:1344/758;position:sticky!important;top:110px;overflow:hidden;border-radius:22px}
+#studioStage img{position:absolute;display:block;pointer-events:none}
+#studioStage .stb{inset:0;width:100%;height:100%}
+#studioStage .stl{opacity:0;transition:opacity .6s ease}
+#studioStage .stl.on{opacity:1}
+.sth{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:rgba(255,255,255,.9);border:0;box-shadow:0 0 0 6px rgba(245,166,35,.45);animation:pulse 2s infinite;cursor:pointer;z-index:2}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(245,166,35,.1)}}
+#panel .sw button{width:30px;height:30px}#panel h4{margin:14px 0 8px}
+@media (max-width:980px){#studioStage{top:70px;z-index:2}}
+.stn{color:#fff;opacity:.6;letter-spacing:0;text-transform:none;font-weight:400;margin-left:6px}
 #hsCard{position:absolute;max-width:270px;background:rgba(247,242,234,.96);color:var(--ink);border-radius:18px;padding:18px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3);font-size:13px;opacity:0;transform:translateY(10px) scale(.97);pointer-events:none;transition:all .35s var(--ease);z-index:3}
 #hsCard.on{opacity:1;transform:none;pointer-events:auto}
 #hsCard h5{font-family:var(--serif);font-size:24px;font-weight:400;margin-bottom:6px}
@@ -334,7 +344,7 @@ footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
   <div class="wrap">
     <div class="eyebrow rv">Experience studio</div>
     <h2 class="big rv" style="margin-top:18px">Make this room <em>yours.</em></h2>
-    <p class="muted rv" style="max-width:620px;margin-top:18px">Change the finishes, switch from morning light to night, and tap the gold points to see what each piece is made of.</p>
+    <p class="muted rv" style="max-width:620px;margin-top:18px">Pick a sofa, curtains, walls, floor and more. Every change shows on a real photo of the room. Tap the glowing points to see what each piece is made of.</p>
     <div class="grid">
       <div class="stage rv" id="studioStage" style="position:relative"><div id="hsCard"></div></div>
       <div class="panel rv" id="panel"></div>
@@ -544,24 +554,44 @@ function baMove(e){var r=baEl.getBoundingClientRect(),x=(e.touches?e.touches[0].
 baEl.addEventListener('pointerdown',function(e){baDrag=true;baMove(e);});window.addEventListener('pointerup',function(){baDrag=false;});baEl.addEventListener('pointermove',function(e){if(baDrag){baMove(e);}});
 baShow(0);
 
-/* ===== Experience studio ===== */
-var OPT={wall:['#E9DFD0','#DCE3D8','#E8D5CF','#D7DDE4','#F2EFEA','#CDBBA5'],wood:['#7A5236','#A47B55','#3E2A1E','#C9A982','#5A5A58'],floor:['#C9AE8A','#9C7451','#D9D3CA','#6F5440','#BFB4A6'],fabric:['#B9A894','#2D4F8E','#5A1A6E','#C0144A','#E8650A','#E5DCCE'],curtain:['#E8DCCB','#F5D9A8','#C9D9EC','#E9C6D2'],marble:['#EEEAE4','#E7DDD0','#D6D3CE','#2E2C2B']};
-var OPTN={wall:'Wall colour',wood:'Wood finish',floor:'Flooring',fabric:'Sofa fabric',curtain:'Curtains',marble:'Feature wall marble'};
-function studioDraw(){document.getElementById('studioStage').innerHTML=room('x',LOOK,5,{hot:true})+'<div id="hsCard"></div>';bindHot();}
-function panelDraw(){
-  var h=Object.keys(OPT).map(function(k){return '<h4>'+OPTN[k]+'</h4><div class="sw">'+OPT[k].map(function(c){return '<button aria-label="'+OPTN[k]+' '+c+'" class="'+(LOOK[k]===c?'on':'')+'" style="background:'+c+'" onclick="setLook(\''+k+'\',\''+c+'\')"></button>';}).join('')+'</div>';}).join('');
-  h+='<h4>Time of day</h4><div class="tod">'+['morning','afternoon','evening','night'].map(function(t){return '<button class="'+(LOOK.tod===t?'on':'')+'" onclick="setLook(\'tod\',\''+t+'\')">'+t[0].toUpperCase()+t.slice(1)+'</button>';}).join('')+'</div>';
-  h+='<h4>Light colour</h4><div class="tod" style="grid-template-columns:repeat(3,1fr)">'+[['warm','Warm 2700K'],['neutral','Neutral 4000K'],['cool','Cool 6000K']].map(function(t){return '<button class="'+(LOOK.kelvin===t[0]?'on':'')+'" onclick="setLook(\'kelvin\',\''+t[0]+'\')">'+t[1]+'</button>';}).join('')+'</div>';
-  h+='<button class="btn gold mag" style="margin-top:26px;width:100%;justify-content:center" onclick="getLook()">Get this look</button>';
-  document.getElementById('panel').innerHTML=h;}
-function setLook(k,v){LOOK[k]=v;studioDraw();panelDraw();}
-function bindHot(){var st=document.getElementById('studioStage'),card=document.getElementById('hsCard');
-  [].forEach.call(st.querySelectorAll('.hs'),function(g){g.addEventListener('click',function(e){e.stopPropagation();var h=HOT[g.getAttribute('data-i')],r=st.getBoundingClientRect(),sx=r.width/1200;
-    card.innerHTML='<h5>'+h.t+'</h5><dl><dt>Material</dt><dd>'+h.m+'</dd><dt>Finish</dt><dd>'+h.f+'</dd><dt>Design idea</dt><dd>'+h.p+'</dd><dt>Made for you</dt><dd>'+h.r+'</dd><dt>Also available in</dt><dd>'+h.a+'</dd></dl>';
-    var x=h.x*sx+20,y=h.y*sx-40;if(x+280>r.width){x=h.x*sx-290;}card.style.left=Math.max(8,x)+'px';card.style.top=Math.max(8,Math.min(y,r.height-330))+'px';card.classList.add('on');});});
+/* ===== Experience studio (real photo layers) ===== */
+var STM={"1": [43.527, 47.625, 53.125, 51.055], "2": [43.527, 47.625, 53.125, 51.055], "3": [43.527, 47.625, 53.125, 51.055], "4": [43.527, 47.625, 53.125, 51.055], "5": [50.223, 46.966, 37.798, 16.359], "6": [50.223, 46.966, 37.798, 16.359], "7": [21.652, 0.0, 78.348, 72.164], "8": [21.652, 0.0, 78.348, 72.164], "9": [0.0, 0.0, 41.369, 68.865], "10": [0.0, 0.0, 41.369, 68.865], "11": [10.193, 0.0, 26.042, 66.755], "12": [10.193, 0.0, 26.042, 66.755], "13": [0.0, 53.694, 100.0, 46.306], "14": [0.0, 53.694, 100.0, 46.306], "15": [11.161, 0.0, 85.565, 56.596], "16": [11.161, 0.0, 85.565, 56.596], "17": [40.104, 16.095, 7.812, 40.897], "18": [12.054, 63.852, 69.122, 36.148], "19": [12.054, 63.852, 69.122, 36.148], "20": [25.149, 59.631, 33.78, 34.433]};
+var STG=[
+ ['floor','Flooring',[['Light oak','#C9A57A',0],['Dark walnut','#5B3A26',13],['Grey tiles','#C9C7C2',14]]],
+ ['paint','Wall paint',[['Warm beige','#E3D3BA',0],['Sage green','#A9B8A0',15],['Terracotta blush','#D49A86',16]]],
+ ['side','Corner wall',[['Same as walls','#E3D3BA',0],['Deep charcoal','#2E3440',17]]],
+ ['rug','Rug',[['Natural jute','#C8B79A',0],['Indian pattern','#B5644A',18],['Plain grey','#55575A',19]]],
+ ['wood','Wood panels',[['Walnut','#6B4430',0],['Light oak','#D2AE7E',9],['Matte black','#1E1E20',10]]],
+ ['tv','TV wall',[['Statuario marble','#EFE8DD',0],['Nero Marquina','#1B1B1D',11],['Lime plaster','#DCCDB6',12]]],
+ ['curt','Curtains',[['Ivory sheer','#EDE3D3',0],['Blue-grey sheer','#8E9EAD',7],['Sand drapes','#C9B497',8]]],
+ ['table','Coffee table',[['Travertine & brass','#D8C9AE',0],['Walnut & brass','#7A4E30',20]]],
+ ['sofa','Sofa',[['Cream boucle','#E6D8C3',0],['Sage boucle','#A8B59A',1],['Navy velvet','#22366B',2],['Terracotta linen','#B86B55',3],['Charcoal boucle','#4A4B4E',4]]],
+ ['cush','Cushions',[['Rust & plum','#A8402F',0],['Mustard velvet','#C9962A',5],['Navy & ivory','#2B3F6E',6]]]];
+var SEL={};STG.forEach(function(g){SEL[g[0]]=0;});
+var SHOT=[[78,62,'Sofa','Modular L-sofa','Boucle or velvet, your pick','Deep seats sized for family evenings','Custom size to fit your wall'],
+ [22,28,'TV wall','Book-matched stone panel','Polished, edge-lit cove','Stone becomes the room\'s focal point','Marble, quartz or textured plaster'],
+ [52,64,'Coffee table','Nested tables','Stone top, brass base','Two heights for tea and display','Walnut, marble, travertine'],
+ [70,22,'Curtains','Floor-to-ceiling drapes','Linen sheer on a hidden track','Softens light without losing the view','Sheer, blackout or layered'],
+ [6,40,'Wood panels','Fluted wood cladding','Veneer with matte lacquer','Adds warmth and hides wiring','Oak, walnut, black, any laminate']];
+function stLayers(){var h='<img class="stb" src="img/st/base.webp" alt="Living room design concept">';
+  STG.forEach(function(g){g[2].forEach(function(o){if(!o[2])return;var m=STM[o[2]];h+='<img class="stl" data-g="'+g[0]+'" data-v="'+o[2]+'" src="img/st/v'+o[2]+'.webp" alt="" style="left:'+m[0]+'%;top:'+m[1]+'%;width:'+m[2]+'%;height:'+m[3]+'%">';});});
+  h+=SHOT.map(function(p,i){return '<button class="sth" data-i="'+i+'" aria-label="'+p[2]+'" style="left:'+p[0]+'%;top:'+p[1]+'%"></button>';}).join('');
+  return h+'<div id="hsCard"></div>';}
+function studioDraw(){var st=document.getElementById('studioStage');st.innerHTML=stLayers();stApply();
+  var card=document.getElementById('hsCard');
+  [].forEach.call(st.querySelectorAll('.sth'),function(b){b.onclick=function(e){e.stopPropagation();var p=SHOT[b.getAttribute('data-i')],r=st.getBoundingClientRect();
+    card.innerHTML='<h5>'+p[2]+'</h5><dl><dt>What it is</dt><dd>'+p[3]+'</dd><dt>Finish</dt><dd>'+p[4]+'</dd><dt>Design idea</dt><dd>'+p[5]+'</dd><dt>Also available in</dt><dd>'+p[6]+'</dd></dl>';
+    var x=p[0]/100*r.width+22,y=p[1]/100*r.height-30;if(x+280>r.width)x=p[0]/100*r.width-292;card.style.left=Math.max(8,x)+'px';card.style.top=Math.max(8,Math.min(y,r.height-250))+'px';card.classList.add('on');};});
   st.onclick=function(){card.classList.remove('on');};}
-function getLook(){var nm=function(k){return OPTN[k]+': '+(OPT[k].indexOf(LOOK[k])+1);};var t='Look chosen: '+['wall','wood','floor','fabric','marble'].map(nm).join(', ')+', '+LOOK.tod+' light, '+LOOK.kelvin+' white.';var l=document.getElementById('look');l.style.display='block';l.textContent=t;document.getElementById('fMsg').value=t;location.hash='#contact';toast('Your look is added to the enquiry.');}
+function stApply(){[].forEach.call(document.querySelectorAll('#studioStage .stl'),function(i){var g=i.getAttribute('data-g');var o=STG.filter(function(x){return x[0]===g;})[0][2][SEL[g]];i.classList.toggle('on',+i.getAttribute('data-v')===o[2]);});}
+function panelDraw(){var h=STG.map(function(g){var cur=g[2][SEL[g[0]]][0];return '<h4>'+g[1]+' <span class="stn">'+cur+'</span></h4><div class="sw">'+g[2].map(function(o,j){return '<button aria-label="'+g[1]+': '+o[0]+'" title="'+o[0]+'" class="'+(SEL[g[0]]===j?'on':'')+'" style="background:'+o[1]+'" onclick="setLook(\''+g[0]+'\','+j+')"></button>';}).join('')+'</div>';}).join('');
+  h+='<div class="tod" style="grid-template-columns:1fr 1fr;margin-top:22px"><button onclick="stReset()">Back to original</button><button class="on" onclick="getLook()">Get this look</button></div>';
+  document.getElementById('panel').innerHTML=h;}
+function setLook(k,j){SEL[k]=j;stApply();panelDraw();}
+function stReset(){for(var k in SEL)SEL[k]=0;stApply();panelDraw();}
+function getLook(){var t='Look chosen: '+STG.map(function(g){return g[1]+': '+g[2][SEL[g[0]]][0];}).join(', ')+'.';var l=document.getElementById('look');if(l){l.style.display='block';l.textContent=t;}var f=document.getElementById('fMsg');if(f)f.value=t;location.hash='#contact';toast('Your look is added to the enquiry.');}
 studioDraw();panelDraw();
+[].forEach.call(document.querySelectorAll('#studioStage .stl'),function(){});
 
 /* ===== Concepts ===== */
 var CON=[['The Ivory Residence','Contemporary 3 BHK · Living room','A book-matched marble TV wall framed in walnut, a curved boucle sofa and a cove ceiling that glows at sunset.',{tod:'evening'},'living'],['Urban Serenity','Modular kitchen','Navy handleless cabinets, a quartz waterfall island, brass pendants and morning light.',{tod:'morning'},'kitchen'],['The Walnut House','Master bedroom','Fluted walnut and a channel-tufted headboard wall, bronze-glass wardrobes and warm hidden light.',{tod:'night'},'bedroom'],['Modern Maharaja','Dining and pooja','A walnut dining table with cane chairs, and a carved mandir with a backlit jaali.',{tod:'afternoon'},'dining'],['The Green Retreat','Balcony lounge','Deck tiles, built-in seating, a vertical garden and string lights over the city.',{tod:'evening'},'balcony'],['Studio 850','Compact smart apartment','Every inch working: fold-away desk, lofts and mirrored storage.',{wall:'#D7DDE4',wood:'#5A5A58',fabric:'#3F4B5E',floor:'#BFB4A6',tod:'morning'}]];
