@@ -163,6 +163,7 @@ nav.solid{background:rgba(247,242,234,.88);box-shadow:0 10px 40px rgba(30,28,26,
 #studioStage{aspect-ratio:1344/758;position:sticky!important;top:110px;overflow:hidden;border-radius:22px}
 #studioStage img{position:absolute;display:block;pointer-events:none}
 #studioStage .stb{inset:0;width:100%;height:100%}
+#studioStage .stt{inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s ease;z-index:1}#studioStage .stt.on{opacity:1}
 #studioStage .stl{opacity:0;transition:opacity .6s ease}
 #studioStage .stl.on{opacity:1}
 .sth{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:rgba(255,255,255,.9);border:0;box-shadow:0 0 0 6px rgba(245,166,35,.45);animation:pulse 2s infinite;cursor:pointer;z-index:2}
@@ -344,7 +345,7 @@ footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
   <div class="wrap">
     <div class="eyebrow rv">Experience studio</div>
     <h2 class="big rv" style="margin-top:18px">Make this room <em>yours.</em></h2>
-    <p class="muted rv" style="max-width:620px;margin-top:18px">Pick a sofa, curtains, walls, floor and more. Every change shows on a real photo of the room. Tap the glowing points to see what each piece is made of.</p>
+    <p class="muted rv" style="max-width:620px;margin-top:18px">Pick a sofa, curtains, walls, floor, lights and more, or see it at morning and night. Every change shows on a real photo of the room. Tap the glowing points to see what each piece is made of.</p>
     <div class="grid">
       <div class="stage rv" id="studioStage" style="position:relative"><div id="hsCard"></div></div>
       <div class="panel rv" id="panel"></div>
@@ -555,7 +556,7 @@ baEl.addEventListener('pointerdown',function(e){baDrag=true;baMove(e);});window.
 baShow(0);
 
 /* ===== Experience studio (real photo layers) ===== */
-var STM={"1": [43.527, 47.625, 53.125, 51.055], "2": [43.527, 47.625, 53.125, 51.055], "3": [43.527, 47.625, 53.125, 51.055], "4": [43.527, 47.625, 53.125, 51.055], "5": [50.223, 46.966, 37.798, 16.359], "6": [50.223, 46.966, 37.798, 16.359], "7": [21.652, 0.0, 78.348, 72.164], "8": [21.652, 0.0, 78.348, 72.164], "9": [0.0, 0.0, 41.369, 68.865], "10": [0.0, 0.0, 41.369, 68.865], "11": [10.193, 0.0, 26.042, 66.755], "12": [10.193, 0.0, 26.042, 66.755], "13": [0.0, 53.694, 100.0, 46.306], "14": [0.0, 53.694, 100.0, 46.306], "15": [11.161, 0.0, 85.565, 56.596], "16": [11.161, 0.0, 85.565, 56.596], "17": [40.104, 16.095, 7.812, 40.897], "18": [12.054, 63.852, 69.122, 36.148], "19": [12.054, 63.852, 69.122, 36.148], "20": [25.149, 59.631, 33.78, 34.433]};
+var STM={"1": [43.527, 47.625, 53.125, 51.055], "2": [43.527, 47.625, 53.125, 51.055], "3": [43.527, 47.625, 53.125, 51.055], "4": [43.527, 47.625, 53.125, 51.055], "5": [50.223, 46.966, 37.798, 16.359], "6": [50.223, 46.966, 37.798, 16.359], "7": [21.652, 0.0, 78.348, 72.164], "8": [21.652, 0.0, 78.348, 72.164], "9": [0.0, 0.0, 41.369, 68.865], "10": [0.0, 0.0, 41.369, 68.865], "11": [10.193, 0.0, 26.042, 66.755], "12": [10.193, 0.0, 26.042, 66.755], "13": [0.0, 53.694, 100.0, 46.306], "14": [0.0, 53.694, 100.0, 46.306], "15": [11.161, 0.0, 85.565, 56.596], "16": [11.161, 0.0, 85.565, 56.596], "17": [40.104, 16.095, 7.812, 40.897], "18": [12.054, 63.852, 69.122, 36.148], "19": [12.054, 63.852, 69.122, 36.148], "20": [20.387, 58.047, 39.807, 37.599], "21": [20.387, 58.047, 39.807, 37.599], "24": [39.732, 10.158, 10.64, 29.024], "25": [39.732, 10.158, 10.64, 29.024], "27": [7.44, 16.755, 92.56, 53.694], "26": [8.185, 0.0, 91.815, 67.282]};
 var STG=[
  ['floor','Flooring',[['Light oak','#C9A57A',0],['Dark walnut','#5B3A26',13],['Grey tiles','#C9C7C2',14]]],
  ['paint','Wall paint',[['Warm beige','#E3D3BA',0],['Sage green','#A9B8A0',15],['Terracotta blush','#D49A86',16]]],
@@ -564,10 +565,13 @@ var STG=[
  ['wood','Wood panels',[['Walnut','#6B4430',0],['Light oak','#D2AE7E',9],['Matte black','#1E1E20',10]]],
  ['tv','TV wall',[['Statuario marble','#EFE8DD',0],['Nero Marquina','#1B1B1D',11],['Lime plaster','#DCCDB6',12]]],
  ['curt','Curtains',[['Ivory sheer','#EDE3D3',0],['Blue-grey sheer','#8E9EAD',7],['Sand drapes','#C9B497',8]]],
- ['table','Coffee table',[['Travertine & brass','#D8C9AE',0],['Walnut & brass','#7A4E30',20]]],
+ ['table','Coffee table',[['Travertine & brass','#D8C9AE',0],['Walnut & brass','#7A4E30',20],['White marble','#F1EEEA',21]]],
+ ['pend','Pendant lights',[['Brass cylinders','#B8893A',0],['Paper lantern','#F6EFE2',24],['Black cones','#1C1C1C',25]]],
+ ['cove','Cove light',[['Warm white','#F5C77A',0],['Cool white','#E6EEF7',26]]],
+ ['plant','Plants',[['With plants','#4E6B3A',0],['No plants','#D9CCB8',27]]],
  ['sofa','Sofa',[['Cream boucle','#E6D8C3',0],['Sage boucle','#A8B59A',1],['Navy velvet','#22366B',2],['Terracotta linen','#B86B55',3],['Charcoal boucle','#4A4B4E',4]]],
  ['cush','Cushions',[['Rust & plum','#A8402F',0],['Mustard velvet','#C9962A',5],['Navy & ivory','#2B3F6E',6]]]];
-var SEL={};STG.forEach(function(g){SEL[g[0]]=0;});
+var STOD=[['Evening','#E8A25A',0],['Morning','#BFD9EE',22],['Night','#1A2240',23]];var SEL={tod:0};STG.forEach(function(g){SEL[g[0]]=0;});
 var SHOT=[[78,62,'Sofa','Modular L-sofa','Boucle or velvet, your pick','Deep seats sized for family evenings','Custom size to fit your wall'],
  [22,28,'TV wall','Book-matched stone panel','Polished, edge-lit cove','Stone becomes the room\'s focal point','Marble, quartz or textured plaster'],
  [52,64,'Coffee table','Nested tables','Stone top, brass base','Two heights for tea and display','Walnut, marble, travertine'],
@@ -576,20 +580,21 @@ var SHOT=[[78,62,'Sofa','Modular L-sofa','Boucle or velvet, your pick','Deep sea
 function stLayers(){var h='<img class="stb" src="img/st/base.webp" alt="Living room design concept">';
   STG.forEach(function(g){g[2].forEach(function(o){if(!o[2])return;var m=STM[o[2]];h+='<img class="stl" data-g="'+g[0]+'" data-v="'+o[2]+'" src="img/st/v'+o[2]+'.webp" alt="" style="left:'+m[0]+'%;top:'+m[1]+'%;width:'+m[2]+'%;height:'+m[3]+'%">';});});
   h+=SHOT.map(function(p,i){return '<button class="sth" data-i="'+i+'" aria-label="'+p[2]+'" style="left:'+p[0]+'%;top:'+p[1]+'%"></button>';}).join('');
-  return h+'<div id="hsCard"></div>';}
+  h+='<img class="stt" data-v="22" src="img/st/v22.webp" alt=""><img class="stt" data-v="23" src="img/st/v23.webp" alt="">';return h+'<div id="hsCard"></div>';}
 function studioDraw(){var st=document.getElementById('studioStage');st.innerHTML=stLayers();stApply();
   var card=document.getElementById('hsCard');
   [].forEach.call(st.querySelectorAll('.sth'),function(b){b.onclick=function(e){e.stopPropagation();var p=SHOT[b.getAttribute('data-i')],r=st.getBoundingClientRect();
     card.innerHTML='<h5>'+p[2]+'</h5><dl><dt>What it is</dt><dd>'+p[3]+'</dd><dt>Finish</dt><dd>'+p[4]+'</dd><dt>Design idea</dt><dd>'+p[5]+'</dd><dt>Also available in</dt><dd>'+p[6]+'</dd></dl>';
     var x=p[0]/100*r.width+22,y=p[1]/100*r.height-30;if(x+280>r.width)x=p[0]/100*r.width-292;card.style.left=Math.max(8,x)+'px';card.style.top=Math.max(8,Math.min(y,r.height-250))+'px';card.classList.add('on');};});
   st.onclick=function(){card.classList.remove('on');};}
-function stApply(){[].forEach.call(document.querySelectorAll('#studioStage .stl'),function(i){var g=i.getAttribute('data-g');var o=STG.filter(function(x){return x[0]===g;})[0][2][SEL[g]];i.classList.toggle('on',+i.getAttribute('data-v')===o[2]);});}
-function panelDraw(){var h=STG.map(function(g){var cur=g[2][SEL[g[0]]][0];return '<h4>'+g[1]+' <span class="stn">'+cur+'</span></h4><div class="sw">'+g[2].map(function(o,j){return '<button aria-label="'+g[1]+': '+o[0]+'" title="'+o[0]+'" class="'+(SEL[g[0]]===j?'on':'')+'" style="background:'+o[1]+'" onclick="setLook(\''+g[0]+'\','+j+')"></button>';}).join('')+'</div>';}).join('');
+function stApply(){[].forEach.call(document.querySelectorAll('#studioStage .stl'),function(i){var g=i.getAttribute('data-g');var o=STG.filter(function(x){return x[0]===g;})[0][2][SEL[g]];i.classList.toggle('on',+i.getAttribute('data-v')===o[2]);});[].forEach.call(document.querySelectorAll('#studioStage .stt'),function(i){i.classList.toggle('on',+i.getAttribute('data-v')===STOD[SEL.tod][2]);});}
+function panelDraw(){var td=SEL.tod>0;var h='<h4>Time of day <span class="stn">'+STOD[SEL.tod][0]+'</span></h4><div class="sw">'+STOD.map(function(o,j){return '<button aria-label="Time of day: '+o[0]+'" title="'+o[0]+'" class="'+(SEL.tod===j?'on':'')+'" style="background:'+o[1]+'" onclick="setTod('+j+')"></button>';}).join('')+'</div>'+(td?'<p class="small" style="opacity:.7;margin-top:8px">Morning and night show the original styling. Switch back to evening to change finishes.</p>':'')+'<div style="'+(td?'opacity:.35;pointer-events:none':'')+'">'+STG.map(function(g){var cur=g[2][SEL[g[0]]][0];return '<h4>'+g[1]+' <span class="stn">'+cur+'</span></h4><div class="sw">'+g[2].map(function(o,j){return '<button aria-label="'+g[1]+': '+o[0]+'" title="'+o[0]+'" class="'+(SEL[g[0]]===j?'on':'')+'" style="background:'+o[1]+'" onclick="setLook(\''+g[0]+'\','+j+')"></button>';}).join('')+'</div>';}).join('')+'</div>';
   h+='<div class="tod" style="grid-template-columns:1fr 1fr;margin-top:22px"><button onclick="stReset()">Back to original</button><button class="on" onclick="getLook()">Get this look</button></div>';
   document.getElementById('panel').innerHTML=h;}
+function setTod(j){if(j>0)for(var k in SEL)SEL[k]=0;SEL.tod=j;stApply();panelDraw();}
 function setLook(k,j){SEL[k]=j;stApply();panelDraw();}
 function stReset(){for(var k in SEL)SEL[k]=0;stApply();panelDraw();}
-function getLook(){var t='Look chosen: '+STG.map(function(g){return g[1]+': '+g[2][SEL[g[0]]][0];}).join(', ')+'.';var l=document.getElementById('look');if(l){l.style.display='block';l.textContent=t;}var f=document.getElementById('fMsg');if(f)f.value=t;location.hash='#contact';toast('Your look is added to the enquiry.');}
+function getLook(){var t='Look chosen: '+STOD[SEL.tod][0]+' light, '+STG.map(function(g){return g[1]+': '+g[2][SEL[g[0]]][0];}).join(', ')+'.';var l=document.getElementById('look');if(l){l.style.display='block';l.textContent=t;}var f=document.getElementById('fMsg');if(f)f.value=t;location.hash='#contact';toast('Your look is added to the enquiry.');}
 studioDraw();panelDraw();
 [].forEach.call(document.querySelectorAll('#studioStage .stl'),function(){});
 
