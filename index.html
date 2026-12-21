@@ -111,10 +111,8 @@ nav.solid{background:rgba(247,242,234,.88);box-shadow:0 10px 40px rgba(30,28,26,
 /* scroll story */
 #story{height:420vh;background:radial-gradient(900px 600px at 100% 50%,rgba(232,101,10,.16),transparent 60%),var(--char);color:var(--ivory)}
 #storyStage{position:relative;aspect-ratio:16/9}#storyStage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1s var(--ease),filter 1.2s var(--ease),transform 2s var(--ease)}
-#storyStage .s-photo{opacity:0}#storyStage[data-s="2"] .s-photo{opacity:.85;filter:grayscale(1) contrast(.7) brightness(1.15)}
-#storyStage[data-s="3"] .s-photo{opacity:1;filter:saturate(.75) brightness(.62) contrast(.95)}#storyStage[data-s="4"] .s-photo{opacity:1;filter:saturate(.95) brightness(.85)}
-#storyStage[data-s="5"] .s-photo{opacity:1;filter:none;transform:scale(1.03)}#storyStage .s-plan{opacity:0}#storyStage[data-s="1"] .s-plan{opacity:1}
-#storyStage .s-shell{opacity:1}#storyStage[data-s="0"] .s-shell{filter:blur(2px) brightness(1.08)}#storyStage[data-s="2"] .s-shell,#storyStage[data-s="3"] .s-shell,#storyStage[data-s="4"] .s-shell,#storyStage[data-s="5"] .s-shell{opacity:0}
+#storyStage img{opacity:0}#storyStage[data-s="0"] .s-shell{opacity:1}#storyStage[data-s="1"] .s-plan{opacity:1}#storyStage[data-s="2"] .s-half{opacity:1}
+#storyStage[data-s="3"] .s-photo{opacity:1;filter:saturate(.8) brightness(.62)}#storyStage[data-s="4"] .s-photo{opacity:1;filter:saturate(.95) brightness(.86)}#storyStage[data-s="5"] .s-photo{opacity:1;filter:none;transform:scale(1.03)}
 #story .sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:50px;padding:0 4vw}
 @media (max-width:900px){#story .sticky{grid-template-columns:1fr;gap:20px;padding-top:90px;align-content:start}}
 .steps{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:30px}
@@ -296,9 +294,9 @@ footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
   <div class="sticky">
     <div>
       <div class="eyebrow">How a room comes to life</div>
-      <h2 style="font-size:clamp(30px,3.2vw,48px);margin-top:16px">Scroll, and watch an idea <em>become a home.</em></h2>
+      <h2 style="font-size:clamp(30px,3.2vw,48px);margin-top:16px">Scroll, and watch an empty room <em>become a home.</em></h2>
       <ul class="steps" id="storySteps">
-        <li><b>01</b>First idea</li><li><b>02</b>Architectural drawings</li><li><b>03</b>3D model of your room</li><li><b>04</b>Materials and finishes</li><li><b>05</b>Lighting and decor</li><li><b>06</b>Welcome home</li>
+        <li><b>01</b>A bare apartment</li><li><b>02</b>Architectural drawings</li><li><b>03</b>Walls, ceiling and flooring</li><li><b>04</b>Furniture and cabinetry</li><li><b>05</b>Lighting and decor</li><li><b>06</b>Welcome home</li>
       </ul>
       <div class="bar"><i id="storyBar"></i></div>
     </div>
@@ -526,7 +524,7 @@ var hi=heroEl.querySelector('img');if(hi.complete){heroGo();}else{hi.onload=hero
 document.getElementById('menuRoom').innerHTML='<img src="img/bedroom-s.webp" alt="" style="display:block;width:100%">';
 
 /* ===== Scroll story ===== */
-var storyEl=document.getElementById('storyStage');storyEl.innerHTML='<img class="s-shell" src="img/story-shell.webp" alt=""><img class="s-plan" src="img/story-plan.webp" alt=""><img class="s-photo" src="img/living.webp" alt="The finished living room" loading="lazy">';storyEl.setAttribute('data-s','0');
+var storyEl=document.getElementById('storyStage');storyEl.innerHTML='<img class="s-shell" src="img/story-shell.webp" alt=""><img class="s-plan" src="img/story-plan.webp" alt=""><img class="s-half" src="img/story-half.webp" alt=""><img class="s-photo" src="img/living.webp" alt="The finished living room" loading="lazy">';storyEl.setAttribute('data-s','0');
 var storyRoom=storyEl,storySec=document.getElementById('story'),stepEls=[].slice.call(document.querySelectorAll('#storySteps li'));
 
 /* ===== Services ===== */
