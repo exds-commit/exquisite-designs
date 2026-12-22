@@ -702,7 +702,7 @@ function sendForm(e){e.preventDefault();var n=document.getElementById('fName').v
   window.open('https://wa.me/919168641904?text='+encodeURIComponent(msg),'_blank');toast('Thank you, '+n+'. Opening WhatsApp to send your request.');return false;}
 
 /* ===== Instagram feed (Behold JSON). Set IG_FEED to the feed URL; the section stays hidden until posts load. ===== */
-var IG_FEED='';
+var IG_FEED='https://feeds.behold.so/KaoXY4FuCGahhmiMJlDQ';
 (function(){
   if(!IG_FEED)return;
   fetch(IG_FEED).then(function(r){return r.json()}).then(function(d){
