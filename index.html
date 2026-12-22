@@ -766,13 +766,14 @@ var IG_FEED='https://feeds.behold.so/KaoXY4FuCGahhmiMJlDQ';
 
 /* ===== Our projects: rows from the exds-pics folder in Google Drive, via the EXDS Website Projects script ===== */
 var PJ_API='https://script.google.com/macros/s/AKfycbwCtTrRIl0VH5t2fWFL3R09qvxg-a064xuZSUqun4JW0yg79O8kenz-raQH2sdhHkPp/exec', PJ=null, PJC=null;
+function pjCount(a){var v=a.filter(function(x){return x.v}).length,f=a.length-v;return [f?f+(f>1?' photos':' photo'):'',v?v+(v>1?' videos':' video'):''].filter(String).join(' &middot; ');}
 function pjImg(id,w){return 'https://lh3.googleusercontent.com/d/'+id+'=w'+w;}
 function pjOpen(){var p=document.getElementById('pj');p.classList.add('on');document.body.style.overflow='hidden';if(location.hash!=='#projects')history.pushState(null,'','#projects');if(!PJ)pjLoad();return false;}
 function pjClose(){document.getElementById('pj').classList.remove('on');document.body.style.overflow='';if(location.hash==='#projects')history.pushState(null,'',location.pathname);}
 function pjLoad(){var r=document.getElementById('pjRows');if(!PJ_API){r.innerHTML='<div class="pmsg">Projects are coming soon.</div>';return;}
   fetch(PJ_API).then(function(x){return x.json()}).then(function(d){PJ=d.projects||[];if(!PJ.length){r.innerHTML='<div class="pmsg">Projects are coming soon.</div>';return;}
     r.innerHTML=PJ.map(function(p,i){var c=p.items.map(function(it,k){return '<button class="pc" aria-label="'+(it.v?'Play video':'Open photo')+' '+(k+1)+' of '+p.name.replace(/"/g,'')+'" onclick="pjShow('+i+','+k+')"><img src="'+pjImg(it.id,500)+'" alt="'+p.name.replace(/"/g,'')+(it.v?' video':' photo')+'" loading="lazy" referrerpolicy="no-referrer">'+(it.v?'<span class="pl"><svg width="13" height="13" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></span>':'')+'</button>';}).join('');
-      var many=p.items.length>=4;return '<section class="prow"><h3>'+p.name.replace(/</g,'&lt;')+'<span>'+p.items.length+' photos and videos</span></h3><div class="pt"><div class="pr" style="--d:'+Math.max(20,p.items.length*4)+'s'+(many?'':';animation:none')+'">'+c+(many?c.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" '):'')+'</div></div></section>';}).join('');
+      var many=p.items.length>=4;return '<section class="prow"><h3>'+p.name.replace(/</g,'&lt;')+'<span>'+pjCount(p.items)+'</span></h3><div class="pt"><div class="pr" style="--d:'+Math.max(20,p.items.length*4)+'s'+(many?'':';animation:none')+'">'+c+(many?c.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" '):'')+'</div></div></section>';}).join('');
   }).catch(function(){r.innerHTML='<div class="pmsg">Could not load projects. Please try again.</div>';PJ=null;});}
 function pjShow(i,k){PJC=[i,k];var it=PJ[i].items[k],m=document.getElementById('pjMedia');
   m.innerHTML=it.v?'<iframe src="https://drive.google.com/file/d/'+it.id+'/preview" allow="autoplay; fullscreen" allowfullscreen title="Project video"></iframe>':'<img src="'+pjImg(it.id,1800)+'" alt="'+PJ[i].name.replace(/"/g,'')+' photo" referrerpolicy="no-referrer">';
