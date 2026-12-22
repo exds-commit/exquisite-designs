@@ -154,6 +154,10 @@ nav.solid{background:rgba(247,242,234,.88);box-shadow:0 10px 40px rgba(30,28,26,
 .ig-card img,.ig-card video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.ig-card:hover img,.ig-card:hover video{transform:scale(1.05)}
 .ig-card .pl{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center}
 @media (prefers-reduced-motion:reduce){.ig-row{animation:none}.ig-track{overflow-x:auto}}
+.igbox{position:fixed;inset:0;z-index:200;background:rgba(10,8,20,.92);display:none;align-items:center;justify-content:center;padding:20px}.igbox.on{display:flex}
+.igbox .in{position:relative;max-width:min(92vw,480px);width:100%}.igbox video,.igbox img{width:100%;max-height:80vh;object-fit:contain;border-radius:14px;background:#000;display:block}
+.igbox .x{position:absolute;top:-46px;right:0;width:38px;height:38px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+.igbox .cap{color:#ddd;font-size:13px;margin-top:10px;display:flex;justify-content:space-between;gap:12px}.igbox .cap a{color:#F5A623;white-space:nowrap}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* before after */
 .ba{position:relative;border-radius:26px;overflow:hidden;user-select:none;touch-action:pan-y;margin-top:50px;box-shadow:0 40px 90px rgba(60,40,20,.16)}
@@ -447,6 +451,7 @@ footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
   </div>
 </section>
 
+<div class="igbox" id="igBox" role="dialog" aria-modal="true" aria-label="Instagram post" onclick="if(event.target===this)igClose()"><div class="in"><button class="x" aria-label="Close" onclick="igClose()">&times;</button><div id="igMedia"></div><div class="cap"><span id="igCap"></span><a id="igLink" target="_blank" rel="noopener">View on Instagram</a></div></div></div>
 <!-- 15 CONTACT -->
 <section id="contact" class="pad dark">
   <div class="wrap">
@@ -702,15 +707,21 @@ function sendForm(e){e.preventDefault();var n=document.getElementById('fName').v
   window.open('https://wa.me/919168641904?text='+encodeURIComponent(msg),'_blank');toast('Thank you, '+n+'. Opening WhatsApp to send your request.');return false;}
 
 /* ===== Instagram feed (Behold JSON). Set IG_FEED to the feed URL; the section stays hidden until posts load. ===== */
+function igOpen(a){var x=(window.IGP||[])[+a.getAttribute('data-i')];if(!x)return true;var img=(x.sizes&&x.sizes.large&&x.sizes.large.mediaUrl)||(x.sizes&&x.sizes.medium&&x.sizes.medium.mediaUrl)||x.mediaUrl;
+  document.getElementById('igMedia').innerHTML=x.mediaType==='VIDEO'?'<video src="'+x.mediaUrl+'" poster="'+img+'" controls autoplay playsinline></video>':'<img src="'+img+'" alt="">';
+  document.getElementById('igCap').textContent=String(x.prunedCaption||x.caption||'').slice(0,140);document.getElementById('igLink').href=x.permalink;
+  document.getElementById('igBox').classList.add('on');document.body.style.overflow='hidden';return false;}
+function igClose(){var b=document.getElementById('igBox');b.classList.remove('on');document.getElementById('igMedia').innerHTML='';document.body.style.overflow='';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')igClose();});
 var IG_FEED='https://feeds.behold.so/KaoXY4FuCGahhmiMJlDQ';
 (function(){
   if(!IG_FEED)return;
   fetch(IG_FEED).then(function(r){return r.json()}).then(function(d){
     var p=(d.posts||d||[]).slice(0,16);if(!p.length)return;
     var mob=matchMedia('(max-width:700px)').matches||(navigator.connection&&navigator.connection.saveData);
-    var card=function(x){var img=(x.sizes&&x.sizes.medium&&x.sizes.medium.mediaUrl)||x.thumbnailUrl||x.mediaUrl,vid=x.mediaType==='VIDEO'&&!mob&&x.mediaUrl;
+    window.IGP=p;var card=function(x,i){var img=(x.sizes&&x.sizes.medium&&x.sizes.medium.mediaUrl)||x.thumbnailUrl||x.mediaUrl,vid=x.mediaType==='VIDEO'&&!mob&&x.mediaUrl;
       var cap=String(x.prunedCaption||x.caption||'Instagram post').slice(0,90).replace(/"/g,'&quot;');
-      return '<a class="ig-card" href="'+x.permalink+'" target="_blank" rel="noopener" aria-label="'+cap+'">'+(vid?'<video src="'+vid+'" poster="'+img+'" muted loop playsinline autoplay preload="none"></video>':'<img src="'+img+'" alt="'+cap+'" loading="lazy">')+(x.mediaType==='VIDEO'?'<span class="pl"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></span>':'')+'</a>';};
+      return '<a class="ig-card" href="'+x.permalink+'" data-i="'+i+'" onclick="return igOpen(this)" aria-label="'+cap+'">'+(vid?'<video src="'+vid+'" poster="'+img+'" muted loop playsinline autoplay preload="none"></video>':'<img src="'+img+'" alt="'+cap+'" loading="lazy">')+(x.mediaType==='VIDEO'?'<span class="pl"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></span>':'')+'</a>';};
     var h=p.map(card).join('');var row=document.getElementById('igRow');row.innerHTML=h+h;row.style.setProperty('--igd',(p.length*5)+'s');
     row.querySelectorAll('a').forEach(function(a,i){if(i>=p.length)a.setAttribute('aria-hidden','true'),a.tabIndex=-1;});
     document.getElementById('insta').hidden=false;
