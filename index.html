@@ -156,6 +156,7 @@ nav.solid{background:rgba(247,242,234,.88);box-shadow:0 10px 40px rgba(30,28,26,
 @media (prefers-reduced-motion:reduce){.ig-row{animation:none}.ig-track{overflow-x:auto}}
 .igbox{position:fixed;inset:0;z-index:200;background:rgba(10,8,20,.92);display:none;align-items:center;justify-content:center;padding:20px}.igbox.on{display:flex}
 .igbox .in{position:relative;max-width:min(92vw,480px);width:100%}.igbox video,.igbox img{width:100%;max-height:80vh;object-fit:contain;border-radius:14px;background:#000;display:block}
+.igbox .snd{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);border:0;border-radius:30px;padding:10px 18px;background:#fff;font-weight:600;cursor:pointer}#igMedia{position:relative}
 .igbox .x{position:absolute;top:-46px;right:0;width:38px;height:38px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
 .igbox .cap{color:#ddd;font-size:13px;margin-top:10px;display:flex;justify-content:space-between;gap:12px}.igbox .cap a{color:#F5A623;white-space:nowrap}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -708,7 +709,10 @@ function sendForm(e){e.preventDefault();var n=document.getElementById('fName').v
 
 /* ===== Instagram feed (Behold JSON). Set IG_FEED to the feed URL; the section stays hidden until posts load. ===== */
 function igOpen(a){var x=(window.IGP||[])[+a.getAttribute('data-i')];if(!x)return true;var img=(x.sizes&&x.sizes.large&&x.sizes.large.mediaUrl)||(x.sizes&&x.sizes.medium&&x.sizes.medium.mediaUrl)||x.mediaUrl;
-  document.getElementById('igMedia').innerHTML=x.mediaType==='VIDEO'?'<video src="'+x.mediaUrl+'" poster="'+img+'" controls autoplay playsinline></video>':'<img src="'+img+'" alt="">';
+  var m=document.getElementById('igMedia');m.innerHTML='';
+  if(x.mediaType==='VIDEO'){var v=document.createElement('video');v.src=x.mediaUrl;v.poster=img;v.controls=true;v.playsInline=true;v.muted=false;v.volume=1;m.appendChild(v);
+    var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.muted=true;v.play().catch(function(){});var b=document.createElement('button');b.className='snd';b.textContent='Tap for sound';b.onclick=function(){v.muted=false;v.play();b.remove();};m.appendChild(b);});}
+  else{m.innerHTML='<img src="'+img+'" alt="">';}
   document.getElementById('igCap').textContent=String(x.prunedCaption||x.caption||'').slice(0,140);document.getElementById('igLink').href=x.permalink;
   document.getElementById('igBox').classList.add('on');document.body.style.overflow='hidden';return false;}
 function igClose(){var b=document.getElementById('igBox');b.classList.remove('on');document.getElementById('igMedia').innerHTML='';document.body.style.overflow='';}
