@@ -146,6 +146,14 @@ nav.solid{background:rgba(247,242,234,.88);box-shadow:0 10px 40px rgba(30,28,26,
 .marq .t{display:inline-block;animation:mq 38s linear infinite;font-family:var(--serif);font-size:clamp(28px,3.6vw,50px)}
 .marq span{margin:0 34px}
 .marq i{font-style:normal;color:var(--gold)}
+
+#insta{padding:70px 0 80px}#insta .ih{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding:0 var(--gut,6vw);margin-bottom:26px}
+.ig-track{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ig-row{display:flex;gap:14px;width:max-content;animation:mq var(--igd,60s) linear infinite}.ig-track:hover .ig-row{animation-play-state:paused}
+.ig-card{position:relative;flex:none;width:clamp(200px,22vw,300px);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#eee;display:block}
+.ig-card img,.ig-card video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.ig-card:hover img,.ig-card:hover video{transform:scale(1.05)}
+.ig-card .pl{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center}
+@media (prefers-reduced-motion:reduce){.ig-row{animation:none}.ig-track{overflow-x:auto}}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* before after */
 .ba{position:relative;border-radius:26px;overflow:hidden;user-select:none;touch-action:pan-y;margin-top:50px;box-shadow:0 40px 90px rgba(60,40,20,.16)}
@@ -433,6 +441,12 @@ footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
   </div>
 </section>
 
+<!-- INSTAGRAM -->
+<section id="insta" hidden aria-label="Latest from Instagram">
+  <div class="ih"><div><div class="eyebrow">From our Instagram</div><h2 class="h2">Fresh from site, <i>every week</i></h2></div><a class="btn line" href="https://www.instagram.com/exds.insta/" target="_blank" rel="noopener">Follow @exds.insta</a></div>
+  <div class="ig-track"><div class="ig-row" id="igRow"></div></div>
+</section>
+
 <!-- 15 CONTACT -->
 <section id="contact" class="pad dark">
   <div class="wrap">
@@ -686,6 +700,22 @@ document.getElementById('menuBtn').onclick=function(){menu(true);};
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on');},3200);}
 function sendForm(e){e.preventDefault();var n=document.getElementById('fName').value,ph=document.getElementById('fPhone').value,msg='Hi Exquisite Designs, I am '+n+' ('+ph+'). '+document.getElementById('fType').value+(document.getElementById('fLoc').value?', '+document.getElementById('fLoc').value:'')+'. '+document.getElementById('fMsg').value;
   window.open('https://wa.me/919168641904?text='+encodeURIComponent(msg),'_blank');toast('Thank you, '+n+'. Opening WhatsApp to send your request.');return false;}
+
+/* ===== Instagram feed (Behold JSON). Set IG_FEED to the feed URL; the section stays hidden until posts load. ===== */
+var IG_FEED='';
+(function(){
+  if(!IG_FEED)return;
+  fetch(IG_FEED).then(function(r){return r.json()}).then(function(d){
+    var p=(d.posts||d||[]).slice(0,16);if(!p.length)return;
+    var mob=matchMedia('(max-width:700px)').matches||(navigator.connection&&navigator.connection.saveData);
+    var card=function(x){var img=(x.sizes&&x.sizes.medium&&x.sizes.medium.mediaUrl)||x.thumbnailUrl||x.mediaUrl,vid=x.mediaType==='VIDEO'&&!mob&&x.mediaUrl;
+      var cap=String(x.prunedCaption||x.caption||'Instagram post').slice(0,90).replace(/"/g,'&quot;');
+      return '<a class="ig-card" href="'+x.permalink+'" target="_blank" rel="noopener" aria-label="'+cap+'">'+(vid?'<video src="'+vid+'" poster="'+img+'" muted loop playsinline autoplay preload="none"></video>':'<img src="'+img+'" alt="'+cap+'" loading="lazy">')+(x.mediaType==='VIDEO'?'<span class="pl"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></span>':'')+'</a>';};
+    var h=p.map(card).join('');var row=document.getElementById('igRow');row.innerHTML=h+h;row.style.setProperty('--igd',(p.length*5)+'s');
+    row.querySelectorAll('a').forEach(function(a,i){if(i>=p.length)a.setAttribute('aria-hidden','true'),a.tabIndex=-1;});
+    document.getElementById('insta').hidden=false;
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>
