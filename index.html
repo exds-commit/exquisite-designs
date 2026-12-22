@@ -120,11 +120,11 @@ nav.solid{background:rgba(247,242,234,.88);box-shadow:0 10px 40px rgba(30,28,26,
 @media (max-width:900px){#intro .grid{grid-template-columns:1fr;gap:30px}}
 #intro p.lead{font-family:var(--serif);font-size:clamp(21px,2vw,28px);line-height:1.25}
 /* scroll story */
-#story{height:420vh;background:radial-gradient(900px 600px at 100% 50%,rgba(232,101,10,.16),transparent 60%),var(--char);color:var(--ivory)}
+#story{height:auto;background:radial-gradient(900px 600px at 100% 50%,rgba(232,101,10,.16),transparent 60%),var(--char);color:var(--ivory)}
 #storyStage{position:relative;aspect-ratio:16/9}#storyStage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1s var(--ease),filter 1.2s var(--ease),transform 2s var(--ease)}
 #storyStage img{opacity:0}#storyStage[data-s="0"] .s-shell{opacity:1}#storyStage[data-s="1"] .s-plan{opacity:1}#storyStage[data-s="2"] .s-half{opacity:1}
 #storyStage[data-s="3"] .s-photo{opacity:1;filter:saturate(.8) brightness(.62)}#storyStage[data-s="4"] .s-photo{opacity:1;filter:saturate(.95) brightness(.86)}#storyStage[data-s="5"] .s-photo{opacity:1;filter:none;transform:scale(1.03)}
-#story .sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:50px;padding:0 4vw}
+#story .sticky{position:relative;min-height:100vh;padding-top:90px!important;padding-bottom:60px!important;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:50px;padding:0 4vw}
 @media (max-width:900px){#story .sticky{grid-template-columns:1fr;gap:20px;padding-top:90px;align-content:start}}
 .steps{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:30px}
 .steps li{display:flex;gap:16px;align-items:baseline;opacity:.3;transition:opacity .5s,transform .5s var(--ease)}
@@ -159,6 +159,12 @@ nav.solid{background:rgba(247,242,234,.88);box-shadow:0 10px 40px rgba(30,28,26,
 .igbox .snd{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);border:0;border-radius:30px;padding:10px 18px;background:#fff;font-weight:600;cursor:pointer}#igMedia{position:relative}
 .igbox .x{position:absolute;top:-46px;right:0;width:38px;height:38px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
 .igbox .cap{color:#ddd;font-size:13px;margin-top:10px;display:flex;justify-content:space-between;gap:12px}.igbox .cap a{color:#F5A623;white-space:nowrap}
+
+@keyframes blinkCta{0%,100%{box-shadow:0 0 0 0 rgba(232,101,10,.65);background-position:0% 50%}50%{box-shadow:0 0 0 10px rgba(192,20,74,0);background-position:100% 50%}}
+.navcta,.hero-cta .btn.line{animation:blinkCta 1.6s ease-in-out infinite}.navcta{background:linear-gradient(110deg,#F5A623,#E8650A,#C0144A,#5A1A6E,#E8650A)!important;background-size:300% 100%!important;color:#fff!important}
+@keyframes blinkWa{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.7);transform:scale(1)}50%{box-shadow:0 0 0 16px rgba(37,211,102,0);transform:scale(1.08)}}#wa{animation:blinkWa 1.4s ease-in-out infinite}
+@keyframes blinkTxt{0%,100%{color:inherit;text-shadow:none}50%{color:#E8650A;text-shadow:0 0 12px rgba(245,166,35,.7)}}.nlinks a[href="#studio"],li>a[href="#studio"]{animation:blinkTxt 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.navcta,.hero-cta .btn.line,#wa,.nlinks a[href="#studio"]{animation:none}}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* before after */
 .ba{position:relative;border-radius:26px;overflow:hidden;user-select:none;touch-action:pan-y;margin-top:50px;box-shadow:0 40px 90px rgba(60,40,20,.16)}
@@ -333,7 +339,7 @@ footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
   <div class="sticky">
     <div>
       <div class="eyebrow">How a room comes to life</div>
-      <h2 style="font-size:clamp(30px,3.2vw,48px);margin-top:16px">Scroll, and watch an empty room <em>become a home.</em></h2>
+      <h2 style="font-size:clamp(30px,3.2vw,48px);margin-top:16px">Watch an empty room <em>become a home.</em></h2>
       <ul class="steps" id="storySteps">
         <li><b>01</b>A bare apartment</li><li><b>02</b>Architectural drawings</li><li><b>03</b>Walls, ceiling and flooring</li><li><b>04</b>Furniture and cabinetry</li><li><b>05</b>Lighting and decor</li><li><b>06</b>Welcome home</li>
       </ul>
@@ -688,9 +694,14 @@ watch();
 var it=document.getElementById('introText');it.innerHTML=it.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>';}).join(' ');
 var words=[].slice.call(it.querySelectorAll('.w'));
 var nav=document.getElementById('nav'),tlEl=document.getElementById('tl'),tlFill=document.getElementById('tlFill'),tlis=[].slice.call(document.querySelectorAll('.tli'));
+
+/* Story plays on its own while visible: 1.1s per step, holds the finished room, then loops. Page scroll is never held. */
+(function(){var st=0,t=null,bar=document.getElementById('storyBar');
+  function show(n){st=n;storyRoom.setAttribute('data-s',n);stepEls.forEach(function(li,i){li.classList.toggle('on',i<=n);});if(bar){bar.style.transition='transform 1s linear';bar.style.transform='scaleX('+(n/5)+')';}}
+  function tick(){show(st>=5?0:st+1);t=setTimeout(tick,st===5?3200:(st===0?1600:1100));}
+  show(0);new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!t){t=setTimeout(tick,700);}}else{clearTimeout(t);t=null;}},{threshold:.35}).observe(storySec);
+})();
 function onScroll(){var y=window.scrollY,vh=window.innerHeight;nav.classList.toggle('solid',y>40);
-  var r=storySec.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-vh))),s=Math.min(5,Math.floor(p*6));
-  storyRoom.setAttribute('data-s',s);stepEls.forEach(function(li,i){li.classList.toggle('on',i<=s);});document.getElementById('storyBar').style.transform='scaleX('+p+')';
   var ir=it.getBoundingClientRect(),ip=Math.max(0,Math.min(1,(vh*.85-ir.top)/(ir.height+vh*.35)));words.forEach(function(w,i){w.style.opacity=i/words.length<ip?1:.12;});
   var tr=tlEl.getBoundingClientRect(),tp=Math.max(0,Math.min(1,(vh*.6-tr.top)/tr.height));tlFill.style.height=(tp*100)+'%';tlis.forEach(function(t){t.classList.toggle('on',t.getBoundingClientRect().top<vh*.6);});
   var hr=document.getElementById('heroStage');if(y<vh){hr.style.transform='translateY('+(y*.08)+'px)';}
