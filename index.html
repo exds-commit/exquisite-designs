@@ -166,6 +166,23 @@ nav.solid{background:rgba(247,242,234,.88);box-shadow:0 10px 40px rgba(30,28,26,
 @keyframes blinkWa{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.7);transform:scale(1)}50%{box-shadow:0 0 0 16px rgba(37,211,102,0);transform:scale(1.08)}}#wa{animation:blinkWa 1.4s ease-in-out infinite}
 @keyframes blinkTxt{0%,100%{color:inherit;text-shadow:none}50%{color:#E8650A;text-shadow:0 0 12px rgba(245,166,35,.7)}}.nlinks a[href="#studio"],li>a[href="#studio"]{animation:blinkTxt 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.navcta,.hero-cta .btn.line,#wa,.nlinks a[href="#studio"]{animation:none}}
+#pj{position:fixed;inset:0;z-index:150;background:#17132B;color:#F7F1E8;overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}#pj.on{display:block}
+#pj .ph{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 5vw;background:rgba(23,19,43,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+#pj .ph h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,38px);margin:0}#pj .ph h2 i{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#pj .px{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#17132B;font-size:24px;cursor:pointer;flex:none}
+#pj .prow{padding:26px 0 10px}#pj .prow h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.2vw,28px);margin:0 5vw 12px;display:flex;align-items:baseline;gap:12px}#pj .prow h3 span{font-family:var(--sans,inherit);font-size:13px;opacity:.6}
+#pj .pt{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+#pj .pr{display:flex;gap:12px;width:max-content;animation:mq var(--d,50s) linear infinite}#pj .prow:nth-child(even) .pr{animation-direction:reverse}#pj .pt:hover .pr{animation-play-state:paused}
+#pj .pc{position:relative;flex:none;height:clamp(180px,26vh,280px);aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#2a2442;cursor:pointer;border:0;padding:0}
+#pj .pc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}#pj .pc:hover img{transform:scale(1.06)}
+#pj .pc .pl{position:absolute;inset:auto auto 10px 10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+#pj .pmsg{padding:60px 5vw;text-align:center;opacity:.75}
+#pjBox{position:fixed;inset:0;z-index:210;background:rgba(5,4,12,.95);display:none;align-items:center;justify-content:center;padding:20px}#pjBox.on{display:flex}
+#pjBox .in{position:relative;width:min(94vw,1100px);height:min(86vh,900px);display:flex;align-items:center;justify-content:center}
+#pjBox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}#pjBox iframe{width:min(94vw,520px);height:100%;border:0;border-radius:12px;background:#000}
+#pjBox .x{position:absolute;top:-6px;right:-6px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:24px;cursor:pointer}
+#pjBox .nv{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;cursor:pointer;z-index:2}#pjBox .pv{left:-8px}#pjBox .nx{right:-8px}
+@media (prefers-reduced-motion:reduce){#pj .pr{animation:none}#pj .pt{overflow-x:auto}}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* before after */
 .ba{position:relative;border-radius:26px;overflow:hidden;user-select:none;touch-action:pan-y;margin-top:50px;box-shadow:0 40px 90px rgba(60,40,20,.16)}
@@ -289,7 +306,7 @@ footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
     Exquisite Designs
   </a>
   <div class="nlinks">
-    <a href="#services">Services</a><a href="#insta">Instagram</a><a href="#studio">Experience Studio</a><a href="#concepts">Concepts</a><a href="#calc">Plan Your Home</a><a href="#process">Process</a>
+    <a href="#projects" onclick="return pjOpen()">Our Projects</a><a href="#services">Services</a><a href="#insta">Instagram</a><a href="#studio">Experience Studio</a><a href="#concepts">Concepts</a><a href="#calc">Plan Your Home</a><a href="#process">Process</a>
   </div>
   <a href="#contact" class="btn gold navcta mag">Book a consultation</a>
   <button id="menuBtn" aria-label="Open menu">☰</button>
@@ -298,6 +315,7 @@ footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
 <div id="menu" aria-hidden="true">
   <button class="close" aria-label="Close menu" onclick="menu(false)">×</button>
   <ul>
+    <li><a href="#projects" onclick="menu(false);return pjOpen()" style="transition-delay:.1s">Our Projects</a></li>
     <li><a href="#services" onclick="menu(false)" style="transition-delay:.15s">Services</a></li>
     <li><a href="#transform" onclick="menu(false)" style="transition-delay:.2s">Transformations</a></li>
     <li><a href="#studio" onclick="menu(false)" style="transition-delay:.25s">Experience Studio</a></li>
@@ -315,7 +333,7 @@ footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
     <div class="eyebrow" style="margin-bottom:22px">Interior design studio · Pune</div>
     <h1><span class="line-mask"><span>Every space</span></span><span class="line-mask"><span style="transition-delay:.12s">has a <em>story.</em></span></span><span class="line-mask"><span style="transition-delay:.24s">Let's design yours.</span></span></h1>
     <p class="hero-sub">Thoughtfully designed interiors that reflect your personality, complement your lifestyle and make every day feel extraordinary.</p>
-    <div class="hero-cta"><a href="#concepts" class="btn gold mag" data-cur="View">Explore our designs</a><a href="#contact" class="btn line mag">Book a consultation</a></div>
+    <div class="hero-cta"><a href="#projects" onclick="return pjOpen()" class="btn gold mag" data-cur="View">See our projects</a><a href="#contact" class="btn line mag">Book a consultation</a></div>
   </div>
   <div style="position:relative"><svg id="hex" viewBox="0 0 200 220" aria-hidden="true" style="position:absolute;width:118%;left:-9%;top:-30%;z-index:-1;opacity:.55"><defs><linearGradient id="hg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F5A623"/><stop offset=".3" stop-color="#E8650A"/><stop offset=".6" stop-color="#C0144A"/><stop offset=".8" stop-color="#5A1A6E"/><stop offset="1" stop-color="#1E88D0"/></linearGradient></defs><path d="M100 14 182 61v98l-82 47-82-47V61Z" fill="none" stroke="url(#hg)" stroke-width="30" stroke-linejoin="round" stroke-dasharray="620" stroke-dashoffset="620" style="animation:hexd 2.6s cubic-bezier(.22,1,.36,1) .2s forwards"/></svg><div class="stage photo" id="heroStage"><img src="img/living.webp" alt="Living room with a marble TV wall, walnut panels and a boucle sofa at golden hour" fetchpriority="high"><span class="caption">Design concept · The Ivory Residence</span></div></div>
 </section>
@@ -460,6 +478,8 @@ footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
 </section>
 
 <div class="igbox" id="igBox" role="dialog" aria-modal="true" aria-label="Instagram post" onclick="if(event.target===this)igClose()"><div class="in"><button class="x" aria-label="Close" onclick="igClose()">&times;</button><div id="igMedia"></div><div class="cap"><span id="igCap"></span><a id="igLink" target="_blank" rel="noopener">View on Instagram</a></div></div></div>
+<div id="pj" role="dialog" aria-modal="true" aria-label="Our projects"><div class="ph"><h2>Our <i>projects</i></h2><button class="px" aria-label="Close projects" onclick="pjClose()">&times;</button></div><div id="pjRows"><div class="pmsg">Loading projects...</div></div></div>
+<div id="pjBox" role="dialog" aria-modal="true" aria-label="Project photo" onclick="if(event.target===this)pjBoxClose()"><div class="in"><button class="x" aria-label="Close" onclick="pjBoxClose()">&times;</button><button class="nv pv" aria-label="Previous" onclick="pjStep(-1)">&#8249;</button><div id="pjMedia" style="height:100%;display:flex;align-items:center;justify-content:center"></div><button class="nv nx" aria-label="Next" onclick="pjStep(1)">&#8250;</button></div></div>
 <!-- 15 CONTACT -->
 <section id="contact" class="pad dark">
   <div class="wrap">
@@ -743,6 +763,25 @@ var IG_FEED='https://feeds.behold.so/KaoXY4FuCGahhmiMJlDQ';
     document.getElementById('insta').hidden=false;
   }).catch(function(){});
 })();
+
+/* ===== Our projects: rows from the exds-pics folder in Google Drive, via the EXDS Website Projects script ===== */
+var PJ_API='https://script.google.com/macros/s/AKfycbwCtTrRIl0VH5t2fWFL3R09qvxg-a064xuZSUqun4JW0yg79O8kenz-raQH2sdhHkPp/exec', PJ=null, PJC=null;
+function pjImg(id,w){return 'https://lh3.googleusercontent.com/d/'+id+'=w'+w;}
+function pjOpen(){var p=document.getElementById('pj');p.classList.add('on');document.body.style.overflow='hidden';if(location.hash!=='#projects')history.pushState(null,'','#projects');if(!PJ)pjLoad();return false;}
+function pjClose(){document.getElementById('pj').classList.remove('on');document.body.style.overflow='';if(location.hash==='#projects')history.pushState(null,'',location.pathname);}
+function pjLoad(){var r=document.getElementById('pjRows');if(!PJ_API){r.innerHTML='<div class="pmsg">Projects are coming soon.</div>';return;}
+  fetch(PJ_API).then(function(x){return x.json()}).then(function(d){PJ=d.projects||[];if(!PJ.length){r.innerHTML='<div class="pmsg">Projects are coming soon.</div>';return;}
+    r.innerHTML=PJ.map(function(p,i){var c=p.items.map(function(it,k){return '<button class="pc" aria-label="'+(it.v?'Play video':'Open photo')+' '+(k+1)+' of '+p.name.replace(/"/g,'')+'" onclick="pjShow('+i+','+k+')"><img src="'+pjImg(it.id,500)+'" alt="'+p.name.replace(/"/g,'')+(it.v?' video':' photo')+'" loading="lazy" referrerpolicy="no-referrer">'+(it.v?'<span class="pl"><svg width="13" height="13" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></span>':'')+'</button>';}).join('');
+      var many=p.items.length>=4;return '<section class="prow"><h3>'+p.name.replace(/</g,'&lt;')+'<span>'+p.items.length+' photos and videos</span></h3><div class="pt"><div class="pr" style="--d:'+Math.max(20,p.items.length*4)+'s'+(many?'':';animation:none')+'">'+c+(many?c.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" '):'')+'</div></div></section>';}).join('');
+  }).catch(function(){r.innerHTML='<div class="pmsg">Could not load projects. Please try again.</div>';PJ=null;});}
+function pjShow(i,k){PJC=[i,k];var it=PJ[i].items[k],m=document.getElementById('pjMedia');
+  m.innerHTML=it.v?'<iframe src="https://drive.google.com/file/d/'+it.id+'/preview" allow="autoplay; fullscreen" allowfullscreen title="Project video"></iframe>':'<img src="'+pjImg(it.id,1800)+'" alt="'+PJ[i].name.replace(/"/g,'')+' photo" referrerpolicy="no-referrer">';
+  document.getElementById('pjBox').classList.add('on');}
+function pjStep(d){if(!PJC)return;var p=PJ[PJC[0]].items,k=(PJC[1]+d+p.length)%p.length;pjShow(PJC[0],k);}
+function pjBoxClose(){document.getElementById('pjBox').classList.remove('on');document.getElementById('pjMedia').innerHTML='';}
+document.addEventListener('keydown',function(e){var b=document.getElementById('pjBox').classList.contains('on');if(e.key==='Escape'){if(b)pjBoxClose();else pjClose();}if(b&&e.key==='ArrowRight')pjStep(1);if(b&&e.key==='ArrowLeft')pjStep(-1);});
+window.addEventListener('popstate',function(){if(location.hash!=='#projects'){document.getElementById('pj').classList.remove('on');document.body.style.overflow='';}});
+if(location.hash==='#projects')setTimeout(pjOpen,300);
 </script>
 </body>
 </html>
